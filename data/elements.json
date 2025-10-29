@@ -1,0 +1,8 @@
+[
+  { "element_id": 1, "element_name": "火", "strong_against_id": 3, "weak_against_id": 2, "color": "#FF7F7F" },
+  { "element_id": 2, "element_name": "水", "strong_against_id": 1, "weak_against_id": 3, "color": "#7FAFFF" },
+  { "element_id": 3, "element_name": "木", "strong_against_id": 2, "weak_against_id": 1, "color": "#7FFF7F" },
+  { "element_id": 4, "element_name": "光", "strong_against_id": 5, "weak_against_id": null, "color": "#FFFF7F" },
+  { "element_id": 5, "element_name": "闇", "strong_against_id": null, "weak_against_id": 4, "color": "#BF7FBF" },
+  { "element_id": null, "element_name": "無", "strong_against_id": null, "weak_against_id": null, "color": "#FFFFFF" }
+]

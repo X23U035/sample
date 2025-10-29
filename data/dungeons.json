@@ -1,0 +1,68 @@
+[
+  {
+    "dungeon_id": 1,
+    "dungeon_name": "ゴブリンの洞窟",
+    "floors": [
+      { "floor": 1, "monsters": [ { "monster_id": 1, "hp_boost": 0 }, { "monster_id": 2, "hp_boost": 0 } ] },
+      { "floor": 2, "monsters": [ { "monster_id": 1, "hp_boost": 10 }, { "monster_id": 3, "hp_boost": 0 } ] }
+    ],
+    "rewards": [
+      { "item_id": 1001, "min": 1, "max": 4 },
+      { "item_id": 1002, "min": 1, "max": 2 }
+    ]
+  },
+  {
+    "dungeon_id": 2,
+    "dungeon_name": "深淵の森",
+    "floors": [
+      { "floor": 1, "monsters": [ { "monster_id": 4, "hp_boost": 0 } ] },
+      { "floor": 2, "monsters": [ { "monster_id": 4, "hp_boost": 10 }, { "monster_id": 5, "hp_boost": 10 } ] },
+      { "floor": 3, "monsters": [ { "monster_id": 6, "hp_boost": 0 } ] },
+      { "floor": 4, "monsters": [ { "monster_id": 7, "hp_boost": 0 } ] }
+    ],
+    "rewards": [
+      { "item_id": 1001, "min": 2, "max": 6 },
+      { "item_id": 1002, "min": 2, "max": 4 },
+      { "item_id": 1003, "min": 0, "max": 1 }
+    ]
+  },
+  {
+    "dungeon_id": 3,
+    "dungeon_name": "しの海",
+    "floors": [
+      { "floor": 1, "monsters": [ { "monster_id": 7, "hp_boost": 20 } ] },
+      { "floor": 2, "monsters": [ { "monster_id": 8, "hp_boost": 100 }, { "monster_id": 8, "hp_boost": 0 } ] },
+      { "floor": 3, "monsters": [ { "monster_id": 9, "hp_boost": 50 }, { "monster_id": 9, "hp_boost": 100 } ] },
+      { "floor": 4, "monsters": [ { "monster_id": 10, "hp_boost": 250 }, { "monster_id": 10, "hp_boost": 100 } ] }
+    ],
+    "rewards": [
+      { "item_id": 1001, "min": 15, "max": 20 }, 
+     { "item_id": 1002, "min": 5, "max": 10 },
+     { "item_id": 1003, "min": 1, "max": 5 }
+    ]
+  },
+  {
+    "dungeon_id": 4,
+    "dungeon_name": "カードゲットダンジョン",
+    "floors": [
+      { "floor": 1, "monsters": [ 
+        { "monster_id": 11, "hp_boost": 0 },
+        { "monster_id": 11, "hp_boost": 20 },
+        { "monster_id": 11, "hp_boost": 30 },
+        { "monster_id": 11, "hp_boost": 50 },
+        { "monster_id": 11, "hp_boost": 70 },
+        { "monster_id": 11, "hp_boost": 100 },
+        { "monster_id": 11, "hp_boost": 150 },
+        { "monster_id": 11, "hp_boost": 200 },
+        { "monster_id": 11, "hp_boost": 500 },
+        { "monster_id": 11, "hp_boost": -1 }
+       ] },
+      { "floor": 2, "monsters": [ { "monster_id": 11, "hp_boost": 100 } ] }
+    ],
+    "rewards": [
+      { "item_id": 1001, "min": 0, "max": 1 }, 
+      { "item_id": 1002, "min": 0, "max": 1 },
+      { "item_id": 1003, "min": 0, "max": 1 }
+    ]
+  }
+]

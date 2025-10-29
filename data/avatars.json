@@ -1,0 +1,6 @@
+[
+  { "avatar_id": 1, "avatar_name": "基本アバター", "avatar_detail": "初期状態のアバター。", "element_id": 2, "base_hp": 100, "base_mp": 10, "special_skill_id": 202 },
+  { "avatar_id": 2, "avatar_name": "戦士アバター", "avatar_detail": "HPが高い。", "element_id": 1, "base_hp": 125, "base_mp": 8, "special_skill_id": 201 },
+  { "avatar_id": 3, "avatar_name": "賢者アバター", "avatar_detail": "MPが高い。", "element_id": 4, "base_hp": 80, "base_mp": 15, "special_skill_id": 203 },
+  { "avatar_id": 4, "avatar_name": "魔導士アバター", "avatar_detail": "MPがとても高い。", "element_id": 3, "base_hp": 45, "base_mp": 22, "special_skill_id": 204 }
+]

@@ -1,0 +1,385 @@
+{
+  "comment": "skill_idをキーとし、レベルごとの効果上昇値を定義。increaseは前のレベルからの増加量。",
+  "1": {
+    "skill_name": "一撃",
+    "2": [{ "effectIndex": 0, "param": "value", "increase": 1 }],
+    "3": [{ "effectIndex": 0, "param": "value", "increase": 1 }],
+    "4": [{ "effectIndex": 0, "param": "value", "increase": 1 }],
+    "5": [{ "effectIndex": 0, "param": "value", "increase": 2 }],
+    "6": [{ "effectIndex": 0, "param": "value", "increase": 3 }],
+    "7": [{ "effectIndex": 0, "param": "value", "increase": 3 }],
+    "8": [{ "effectIndex": 0, "param": "value", "increase": 5 }],
+    "9": [{ "effectIndex": 0, "param": "value", "increase": 6 }],
+    "10": [{ "effectIndex": 0, "param": "value", "increase": 8 }]
+  },
+  "2": {
+    "skill_name": "小回復",
+    "2": [{ "effectIndex": 0, "param": "value", "increase": 1 }],
+    "3": [{ "effectIndex": 0, "param": "value", "increase": 1 }],
+    "4": [{ "effectIndex": 0, "param": "value", "increase": 1 }],
+    "5": [{ "effectIndex": 0, "param": "value", "increase": 2 }],
+    "6": [{ "effectIndex": 0, "param": "value", "increase": 3 }],
+    "7": [{ "effectIndex": 0, "param": "value", "increase": 3 }],
+    "8": [{ "effectIndex": 0, "param": "value", "increase": 5 }],
+    "9": [{ "effectIndex": 0, "param": "value", "increase": 6 }],
+    "10": [{ "effectIndex": 0, "param": "value", "increase": 8 }]
+  },
+  "3": {
+    "skill_name": "攻撃の号令",
+    "3": [{ "effectIndex": 0, "param": "value", "increase": 1 }],
+    "4": [{ "effectIndex": 0, "param": "value", "increase": 1 }],
+    "5": [{ "effectIndex": 0, "param": "value", "increase": 2 }, { "effectIndex": 0, "param": "duration", "increase": 1 }],
+    "7": [{ "effectIndex": 0, "param": "value", "increase": 2 }],
+    "9": [{ "effectIndex": 0, "param": "value", "increase": 4 }],
+    "10": [{ "effectIndex": 0, "param": "value", "increase": 5 }, { "effectIndex": 0, "param": "duration", "increase": 1 }]
+  },
+  "4": {
+    "skill_name": "吸血",
+    "3": [{ "effectIndex": 0, "param": "value", "increase": 1 }, { "effectIndex": 1, "param": "value", "increase": 1 }],
+    "4": [{ "effectIndex": 1, "param": "value", "increase": 2 }],
+    "5": [{ "effectIndex": 0, "param": "value", "increase": 1 }, { "effectIndex": 1, "param": "value", "increase": 2 }],
+    "6": [{ "effectIndex": 0, "param": "value", "increase": 1 }, { "effectIndex": 1, "param": "value", "increase": 2 }],
+    "7": [{ "effectIndex": 0, "param": "value", "increase": 2 }, { "effectIndex": 1, "param": "value", "increase": 3 }],
+    "8": [{ "effectIndex": 1, "param": "value", "increase": 5 }],
+    "9": [{ "effectIndex": 0, "param": "value", "increase": 3 }, { "effectIndex": 1, "param": "value", "increase": 6 }],
+    "10": [{ "effectIndex": 0, "param": "value", "increase": 5 }, { "effectIndex": 1, "param": "value", "increase": 7 }]
+  },
+  "5": {
+    "skill_name": "フレイムランス",
+    "2": [{ "effectIndex": 0, "param": "value", "increase": 1 }],
+    "3": [{ "effectIndex": 0, "param": "value", "increase": 1 }],
+    "4": [{ "effectIndex": 0, "param": "value", "increase": 2 }],
+    "5": [{ "effectIndex": 0, "param": "value", "increase": 3 }],
+    "6": [{ "effectIndex": 0, "param": "value", "increase": 4 }],
+    "7": [{ "effectIndex": 0, "param": "value", "increase": 5 }],
+    "8": [{ "effectIndex": 0, "param": "value", "increase": 5 }],
+    "9": [{ "effectIndex": 0, "param": "value", "increase": 9 }],
+    "10": [{ "effectIndex": 0, "param": "value", "increase": 10 }] 
+  },
+  "6": {
+    "skill_name": "ウォール",
+    "4": [{ "effectIndex": 0, "param": "value", "increase": 5 }],
+    "7": [{ "effectIndex": 0, "param": "duration", "increase": 1 }],
+    "10": [{ "effectIndex": 0, "param": "value", "increase": 5 }] 
+  },
+  "7": {
+    "skill_name": "ドレインタッチ",
+    "2": [{ "effectIndex": 0, "param": "value", "increase": 1 }],
+    "3": [{ "effectIndex": 0, "param": "value", "increase": 1 }, { "effectIndex": 1, "param": "value", "increase": 1 }],
+    "4": [{ "effectIndex": 0, "param": "value", "increase": 2 }, { "effectIndex": 1, "param": "value", "increase": 1 }],
+    "5": [{ "effectIndex": 0, "param": "value", "increase": 3 }, { "effectIndex": 1, "param": "value", "increase": 1 }],
+    "6": [{ "effectIndex": 0, "param": "value", "increase": 3 }, { "effectIndex": 1, "param": "value", "increase": 1 }],
+    "7": [{ "effectIndex": 0, "param": "value", "increase": 3 }, { "effectIndex": 1, "param": "value", "increase": 1 }],
+    "8": [{ "effectIndex": 0, "param": "value", "increase": 4 }, { "effectIndex": 1, "param": "value", "increase": 1 }],
+    "9": [{ "effectIndex": 0, "param": "value", "increase": 4 }, { "effectIndex": 1, "param": "value", "increase": 2 }],
+    "10": [{ "effectIndex": 0, "param": "value", "increase": 7 }, { "effectIndex": 1, "param": "value", "increase": 2 }] 
+  },
+  "8": {
+    "skill_name": "ホーリーアロー",
+    "2": [{ "effectIndex": 0, "param": "value", "increase": 1 }],
+    "3": [{ "effectIndex": 0, "param": "value", "increase": 1 }],
+    "4": [{ "effectIndex": 0, "param": "value", "increase": 1 }],
+    "5": [{ "effectIndex": 0, "param": "value", "increase": 2 }],
+    "6": [{ "effectIndex": 0, "param": "value", "increase": 3 }],
+    "7": [{ "effectIndex": 0, "param": "value", "increase": 5 }],
+    "8": [{ "effectIndex": 0, "param": "value", "increase": 7 }],
+    "9": [{ "effectIndex": 0, "param": "value", "increase": 8 }],
+    "10": [{ "effectIndex": 0, "param": "value", "increase": 10 }] 
+  },
+  "9": {
+    "skill_name": "ダークエッジ",
+    "2": [{ "effectIndex": 0, "param": "value", "increase": 1 }],
+    "3": [{ "effectIndex": 0, "param": "value", "increase": 1 }],
+    "4": [{ "effectIndex": 0, "param": "value", "increase": 2 }],
+    "5": [{ "effectIndex": 0, "param": "value", "increase": 3 }],
+    "6": [{ "effectIndex": 0, "param": "value", "increase": 5 }],
+    "7": [{ "effectIndex": 0, "param": "value", "increase": 6 }],
+    "8": [{ "effectIndex": 0, "param": "value", "increase": 6 }],
+    "9": [{ "effectIndex": 0, "param": "value", "increase": 10 }],
+    "10": [{ "effectIndex": 0, "param": "value", "increase": 12 }] 
+  },
+  "10": {
+    "skill_name": "大地の力",
+    "3": [{ "effectIndex": 0, "param": "value", "increase": 1 }],
+    "5": [{ "effectIndex": 0, "param": "value", "increase": 1 }, { "effectIndex": 0, "param": "duration", "increase": 1 }],
+    "7": [{ "effectIndex": 0, "param": "value", "increase": 1 }],
+    "9": [{ "effectIndex": 0, "param": "value", "increase": 1 }],
+    "10": [{ "effectIndex": 0, "param": "value", "increase": 2 }, { "effectIndex": 0, "param": "duration", "increase": 2 }] 
+  },
+  "11": {
+    "skill_name": "癒やしの水",
+    "2": [{ "effectIndex": 0, "param": "value", "increase": 1 }],
+    "3": [{ "effectIndex": 0, "param": "value", "increase": 1 }],
+    "4": [{ "effectIndex": 0, "param": "value", "increase": 2 }],
+    "5": [{ "effectIndex": 0, "param": "value", "increase": 3 }],
+    "6": [{ "effectIndex": 0, "param": "value", "increase": 3 }],
+    "7": [{ "effectIndex": 0, "param": "value", "increase": 7 }],
+    "8": [{ "effectIndex": 0, "param": "value", "increase": 10 }],
+    "9": [{ "effectIndex": 0, "param": "value", "increase": 13 }],
+    "10": [{ "effectIndex": 0, "param": "value", "increase": 15 }] 
+  },
+  "12": {
+    "skill_name": "聖なる光",
+    "2": [{ "effectIndex": 0, "param": "value", "increase": 1 }],
+    "3": [{ "effectIndex": 0, "param": "value", "increase": 1 }],
+    "4": [{ "effectIndex": 0, "param": "value", "increase": 3 }],
+    "5": [{ "effectIndex": 0, "param": "value", "increase": 5 }],
+    "6": [{ "effectIndex": 0, "param": "value", "increase": 5 }],
+    "7": [{ "effectIndex": 0, "param": "value", "increase": 5 }],
+    "8": [{ "effectIndex": 0, "param": "value", "increase": 10 }],
+    "9": [{ "effectIndex": 0, "param": "value", "increase": 15 }],
+    "10": [{ "effectIndex": 0, "param": "value", "increase": 24 }] 
+  },
+  "13": {
+    "skill_name": "威嚇",
+    "2": [{ "effectIndex": 0, "param": "value", "increase": 1 }],
+    "4": [{ "effectIndex": 0, "param": "value", "increase": 1 }],
+    "5": [{ "effectIndex": 0, "param": "duration", "increase": 1 }],
+    "6": [{ "effectIndex": 0, "param": "value", "increase": 1 }],
+    "7": [{ "effectIndex": 0, "param": "value", "increase": 1 }],
+    "9": [{ "effectIndex": 0, "param": "value", "increase": 1 }],
+    "10": [{ "effectIndex": 0, "param": "value", "increase": 3 }, { "effectIndex": 0, "param": "duration", "increase": 1 }] 
+  },
+  "14": {
+    "skill_name": "薙ぎ払い",
+    "2": [{ "effectIndex": 0, "param": "value", "increase": 5 }],
+    "3": [{ "effectIndex": 0, "param": "value", "increase": 10 }],
+    "4": [{ "effectIndex": 0, "param": "value", "increase": 5 }],
+    "5": [{ "effectIndex": 0, "param": "value", "increase": 10 }],
+    "6": [{ "effectIndex": 0, "param": "value", "increase": 5 }],
+    "7": [{ "effectIndex": 0, "param": "value", "increase": 3 }],
+    "8": [{ "effectIndex": 0, "param": "value", "increase": 2 }],
+    "9": [{ "effectIndex": 0, "param": "value", "increase": 7 }],
+    "10": [{ "effectIndex": 0, "param": "value", "increase": 15 }] 
+  },
+  "15": {
+    "skill_name": "瞑想",
+    "2": [{ "effectIndex": 0, "param": "value", "increase": 5 }],
+    "4": [{ "effectIndex": 0, "param": "value", "increase": 5 }],
+    "6": [{ "effectIndex": 0, "param": "value", "increase": 6 }],
+    "8": [{ "effectIndex": 0, "param": "value", "increase": 6 }],
+    "10": [{ "effectIndex": 0, "param": "value", "increase": 8 }] 
+  },
+  "16": {
+    "skill_name": "シャドウボール",
+    "2": [{ "effectIndex": 0, "param": "value", "increase": 8 }],
+    "3": [{ "effectIndex": 1, "param": "value", "increase": 5 }],
+    "4": [{ "effectIndex": 0, "param": "value", "increase": 5 }],
+    "5": [{ "effectIndex": 0, "param": "value", "increase": 5 }],
+    "6": [{ "effectIndex": 1, "param": "value", "increase": 5 }],
+    "7": [{ "effectIndex": 0, "param": "value", "increase": 5 }],
+    "8": [{ "effectIndex": 0, "param": "value", "increase": 5 }],
+    "9": [{ "effectIndex": 0, "param": "value", "increase": 10 }],
+    "10": [{ "effectIndex": 0, "param": "value", "increase": 15 }, { "effectIndex": 1, "param": "value", "increase": 5 }] 
+  },
+  "17": {
+    "skill_name": "守りの祈り",
+    "3": [{ "effectIndex": 0, "param": "value", "increase": 2 }],
+    "5": [{ "effectIndex": 0, "param": "value", "increase": 3 }],
+    "7": [{ "effectIndex": 0, "param": "value", "increase": 5 }],
+    "10": [{ "effectIndex": 0, "param": "value", "increase": 10 }] 
+  },
+  "18": {
+    "skill_name": "ボルカニック",
+    "2": [{ "effectIndex": 0, "param": "value", "increase": 1 }],
+    "3": [{ "effectIndex": 0, "param": "value", "increase": 1 }],
+    "4": [{ "effectIndex": 0, "param": "value", "increase": 1 }],
+    "5": [{ "effectIndex": 0, "param": "value", "increase": 2 }],
+    "6": [{ "effectIndex": 0, "param": "value", "increase": 2 }],
+    "7": [{ "effectIndex": 0, "param": "value", "increase": 3 }],
+    "8": [{ "effectIndex": 0, "param": "value", "increase": 3 }],
+    "9": [{ "effectIndex": 0, "param": "value", "increase": 4 }],
+    "10": [{ "effectIndex": 0, "param": "value", "increase": 6 }] 
+  },
+  "19": {
+    "skill_name": "爆発切り",
+    "2": [{ "effectIndex": 0, "param": "value", "increase": 1 }],
+    "3": [{ "effectIndex": 0, "param": "value", "increase": 1 }],
+    "4": [{ "effectIndex": 0, "param": "value", "increase": 1 }],
+    "5": [{ "effectIndex": 0, "param": "value", "increase": 2 }],
+    "6": [{ "effectIndex": 0, "param": "value", "increase": 3 }],
+    "7": [{ "effectIndex": 0, "param": "value", "increase": 5 }],
+    "8": [{ "effectIndex": 0, "param": "value", "increase": 7 }],
+    "9": [{ "effectIndex": 0, "param": "value", "increase": 8 }],
+    "10": [{ "effectIndex": 0, "param": "value", "increase": 10 }] 
+  },
+  "31": {
+    "skill_name": "二連斬り",
+    "2": [{ "effectIndex": 0, "param": "value", "increase": 1 }],
+    "3": [{ "effectIndex": 0, "param": "value", "increase": 1 }],
+    "4": [{ "effectIndex": 0, "param": "value", "increase": 1 }],
+    "5": [{ "effectIndex": 0, "param": "value", "increase": 2 }],
+    "6": [{ "effectIndex": 0, "param": "value", "increase": 2 }],
+    "7": [{ "effectIndex": 0, "param": "value", "increase": 3 }],
+    "8": [{ "effectIndex": 0, "param": "value", "increase": 3 }],
+    "9": [{ "effectIndex": 0, "param": "value", "increase": 4 }],
+    "10": [{ "effectIndex": 0, "param": "value", "increase": 6 }] 
+  },
+  "32": {
+    "skill_name": "ワイルドスイング",
+    "2": [{ "effectIndex": 0, "param": "max_value", "increase": 10 }], 
+    "3": [{ "effectIndex": 0, "param": "max_value", "increase": 10 }], 
+    "5": [{ "effectIndex": 0, "param": "max_value", "increase": 5 }], 
+    "6": [{ "effectIndex": 0, "param": "max_value", "increase": 5 }], 
+    "7": [{ "effectIndex": 0, "param": "max_value", "increase": 10 }], 
+    "8": [{ "effectIndex": 0, "param": "max_value", "increase": 10 }], 
+    "9": [{ "effectIndex": 0, "param": "max_value", "increase": 10 }], 
+    "10": [{ "effectIndex": 0, "param": "min_value", "increase": 4 }, { "effectIndex": 0, "param": "max_value", "increase": 9 }] 
+  },
+  "33": {
+    "skill_name": "毒の刃",
+    "2": [{ "effectIndex": 0, "param": "value", "increase": 1 }], 
+    "3": [{ "effectIndex": 0, "param": "value", "increase": 1 }, { "effectIndex": 1, "param": "value", "increase": 1 }], 
+    "4": [{ "effectIndex": 0, "param": "value", "increase": 1 }, { "effectIndex": 1, "param": "value", "increase": 1 }], 
+    "5": [{ "effectIndex": 0, "param": "value", "increase": 1 }, { "effectIndex": 1, "param": "value", "increase": 1 }], 
+    "6": [{ "effectIndex": 0, "param": "value", "increase": 1 }], 
+    "7": [{ "effectIndex": 1, "param": "value", "increase": 2 }], 
+    "9": [{ "effectIndex": 1, "param": "value", "increase": 3 }], 
+    "10": [{ "effectIndex": 1, "param": "value", "increase": 5 }] 
+  },
+  "34": {
+    "skill_name": "リジェネレーション",
+    "3": [{ "effectIndex": 0, "param": "duration", "increase": 1 }], 
+    "5": [{ "effectIndex": 0, "param": "duration", "increase": 1 }], 
+    "7": [{ "effectIndex": 0, "param": "value", "increase": 1 }],
+    "9": [{ "effectIndex": 0, "param": "value", "increase": 3 }], 
+    "10": [{ "effectIndex": 0, "param": "duration", "increase": 1 }] 
+  },
+  "35": {
+    "skill_name": "ソウルドレイン",
+    "2": [{ "effectIndex": 0, "param": "value", "increase": 2 }], 
+    "3": [{ "effectIndex": 0, "param": "value", "increase": 3 }], 
+    "5": [{ "effectIndex": 0, "param": "value", "increase": 5 }, { "effectIndex": 0, "param": "lifesteal", "increase": 5 }], 
+    "7": [{ "effectIndex": 0, "param": "value", "increase": 5 }, { "effectIndex": 0, "param": "lifesteal", "increase": 5 }], 
+    "9": [{ "effectIndex": 0, "param": "value", "increase": 5 }, { "effectIndex": 0, "param": "lifesteal", "increase": 5 }], 
+    "10": [{ "effectIndex": 0, "param": "value", "increase": 10 }, { "effectIndex": 0, "param": "lifesteal", "increase": 10 }] 
+  },
+  "36": {
+    "skill_name": "トゥルーストライク",
+    "2": [{ "effectIndex": 0, "param": "value", "increase": 1 }],
+    "3": [{ "effectIndex": 0, "param": "value", "increase": 2 }],
+    "4": [{ "effectIndex": 0, "param": "value", "increase": 3 }], 
+    "5": [{ "effectIndex": 0, "param": "value", "increase": 3 }],
+    "6": [{ "effectIndex": 0, "param": "value", "increase": 5 }], 
+    "7": [{ "effectIndex": 0, "param": "value", "increase": 6 }],
+    "8": [{ "effectIndex": 0, "param": "value", "increase": 7 }], 
+    "9": [{ "effectIndex": 0, "param": "value", "increase": 8 }],
+    "10": [{ "effectIndex": 0, "param": "value", "increase": 20 }] 
+  },
+  "37": {
+    "skill_name": "弱点強打",
+    "2": [{ "effectIndex": 0, "param": "weakness_bonus", "increase": 5 }], 
+    "3": [{ "effectIndex": 0, "param": "weakness_bonus", "increase": 5 }], 
+    "4": [{ "effectIndex": 0, "param": "weakness_bonus", "increase": 5 }], 
+    "5": [{ "effectIndex": 0, "param": "weakness_bonus", "increase": 5 }], 
+    "6": [{ "effectIndex": 0, "param": "weakness_bonus", "increase": 5 }], 
+    "7": [{ "effectIndex": 0, "param": "weakness_bonus", "increase": 5 }], 
+    "8": [{ "effectIndex": 0, "param": "weakness_bonus", "increase": 5 }], 
+    "9": [{ "effectIndex": 0, "param": "weakness_bonus", "increase": 10 }], 
+    "10": [{ "effectIndex": 0, "param": "value", "increase": 10 }, { "effectIndex": 0, "param": "weakness_bonus", "increase": 20 }] 
+  },
+  "38": {
+    "skill_name": "マインドクラッシュ",
+    "2": [{ "effectIndex": 1, "param": "value", "increase": 1 }], 
+    "3": [{ "effectIndex": 1, "param": "value", "increase": 1 }], 
+    "4": [{ "effectIndex": 1, "param": "value", "increase": 1 }], 
+    "5": [{ "effectIndex": 1, "param": "value", "increase": 2 }], 
+    "6": [{ "effectIndex": 1, "param": "value", "increase": 5 }], 
+    "7": [{ "effectIndex": 1, "param": "value", "increase": 6 }], 
+    "8": [{ "effectIndex": 1, "param": "value", "increase": 9 }], 
+    "9": [{ "effectIndex": 1, "param": "value", "increase": 10 }], 
+    "10": [{ "effectIndex": 1, "param": "value", "increase": 18 }] 
+  },
+  "39": {
+    "skill_name": "サルベージ",
+    "7": [{ "effectIndex": 0, "param": "count", "increase": 1 }]
+  },
+  "41": {
+    "skill_name": "パワースロー",
+    "2": [{ "effectIndex": 0, "param": "value", "increase": 5 }], 
+    "3": [{ "effectIndex": 0, "param": "value", "increase": 5 }], 
+    "4": [{ "effectIndex": 0, "param": "value", "increase": 5 }], 
+    "5": [{ "effectIndex": 0, "param": "value", "increase": 5 }], 
+    "6": [{ "effectIndex": 0, "param": "value", "increase": 4 }], 
+    "7": [{ "effectIndex": 0, "param": "value", "increase": 4 }], 
+    "8": [{ "effectIndex": 0, "param": "value", "increase": 3 }], 
+    "9": [{ "effectIndex": 0, "param": "value", "increase": 3 }], 
+    "10": [{ "effectIndex": 0, "param": "value", "increase": 3 }] 
+  },
+  "45": {
+    "skill_name": "戦略的補充",
+    "10": [{ "effectIndex": 0, "param": "filter.max", "increase": 1 }]
+  },
+  "47": {
+    "skill_name": "カウンター",
+    "5": [{ "effectIndex": 0, "param": "duration", "increase": 1 }]
+  },
+  "48": {
+    "skill_name": "棘の鎧",
+    "3": [{ "effectIndex": 0, "param": "value", "increase": 1 }], 
+    "4": [{ "effectIndex": 0, "param": "value", "increase": 2 }], 
+    "5": [{ "effectIndex": 0, "param": "value", "increase": 2 }], 
+    "7": [{ "effectIndex": 0, "param": "value", "increase": 3 }], 
+    "8": [{ "effectIndex": 0, "param": "value", "increase": 3 }], 
+    "10": [{ "effectIndex": 0, "param": "value", "increase": 7 }, { "effectIndex": 0, "param": "duration", "increase": 1 }]
+  },
+  "49": {
+    "skill_name": "時限爆弾", 
+    "3": [{ "effectIndex": 0, "param": "sub_effect.value", "increase": 5 }], 
+    "5": [{ "effectIndex": 0, "param": "sub_effect.value", "increase": 6 }], 
+    "7": [{ "effectIndex": 0, "param": "sub_effect.value", "increase": 7 }], 
+    "9": [{ "effectIndex": 0, "param": "sub_effect.value", "increase": 8 }], 
+    "10": [{ "effectIndex": 0, "param": "sub_effect.value", "increase": 9 }] 
+  },
+  "50": {
+    "skill_name": "癒しの種", 
+    "2": [{ "effectIndex": 0, "param": "sub_effect.value", "increase": 7 }], 
+    "4": [{ "effectIndex": 0, "param": "sub_effect.value", "increase": 8 }], 
+    "6": [{ "effectIndex": 0, "param": "sub_effect.value", "increase": 0 }],
+    "8": [{ "effectIndex": 0, "param": "sub_effect.value", "increase": 0 }],
+    "10": [{ "effectIndex": 0, "param": "sub_effect.value", "increase": 0 }] 
+  },
+  "52": {
+    "skill_name": "捨て身の一撃",
+    "2": [{ "effectIndex": 0, "param": "value", "increase": 5 }], 
+    "4": [{ "effectIndex": 0, "param": "value", "increase": 2 }], 
+    "5": [{ "effectIndex": 0, "param": "value", "increase": 3 }], 
+    "6": [{ "effectIndex": 0, "param": "value", "increase": 3 }], 
+    "7": [{ "effectIndex": 0, "param": "value", "increase": 7 }], 
+    "8": [{ "effectIndex": 0, "param": "value", "increase": 8 }], 
+    "9": [{ "effectIndex": 0, "param": "value", "increase": 4 }], 
+    "10": [{ "effectIndex": 0, "param": "value", "increase": 11 }] 
+  },
+  "57": {
+    "skill_name": "竜の威嚇",
+    "5": [{ "effectIndex": 0, "param": "value", "increase": 5 }], 
+    "6": [{ "effectIndex": 0, "param": "value", "increase": 2 }], 
+    "7": [{ "effectIndex": 0, "param": "duration", "increase": 1 }],
+    "8": [{ "effectIndex": 0, "param": "value", "increase": 6 }], 
+    "9": [{ "effectIndex": 0, "param": "value", "increase": 2 }], 
+    "10": [{ "effectIndex": 0, "param": "duration", "increase": 5 }] 
+  },
+  "58": {
+    "skill_name": "破壊の一撃",
+    "2": [{ "effectIndex": 0, "param": "value", "increase": 1 }], 
+    "3": [{ "effectIndex": 0, "param": "value", "increase": 1 }], 
+    "5": [{ "effectIndex": 0, "param": "value", "increase": 1 }], 
+    "6": [{ "effectIndex": 0, "param": "value", "increase": 7 }], 
+    "7": [{ "effectIndex": 0, "param": "value", "increase": 8 }], 
+    "8": [{ "effectIndex": 0, "param": "value", "increase": 12 }], 
+    "9": [{ "effectIndex": 0, "param": "value", "increase": 15 }], 
+    "10": [{ "effectIndex": 0, "param": "value", "increase": 20 }] 
+  },
+  "61": {
+    "skill_name": "カオスボール",
+    "2": [{ "effectIndex": 0, "param": "value", "increase": 2 }], 
+    "3": [{ "effectIndex": 0, "param": "value", "increase": 3 }], 
+    "4": [{ "effectIndex": 0, "param": "value", "increase": 4 }], 
+    "5": [{ "effectIndex": 0, "param": "value", "increase": 6 }], 
+    "6": [{ "effectIndex": 0, "param": "value", "increase": 7 }], 
+    "7": [{ "effectIndex": 0, "param": "value", "increase": 8 }], 
+    "9": [{ "effectIndex": 0, "param": "value", "increase": 5 }], 
+    "10": [{ "effectIndex": 0, "param": "value", "increase": 15 }] 
+  }
+
+}

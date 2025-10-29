@@ -1,0 +1,1168 @@
+/* =================================== */
+/* 基本設定と変数 (Root Variables) */
+/* =================================== */
+:root {
+    --bg-color: #f0f8ff; /* 全体の背景色 */
+    --main-color: #4682b4; /* メインカラー (ヘッダーなど) */
+    --accent-color: #ff6347; /* アクセントカラー (ボタンなど) */
+    /* ★ グラデーション用変数 ★ */
+    --card-bg-neutral: #FFFFFF; /* 無属性・単色グラデーションの相手色 */
+    --color-fire: #FFDDDD; /* 火 (薄赤) */
+    --color-water: #DDDDFF; /* 水 (薄青) */
+    --color-wood: #DDFFDD; /* 木 (薄緑) */
+    --color-light: #FFFFDD; /* 光 (薄黄) */
+    --color-dark: #EEDDEE; /* 闇 (薄紫) */
+    --color-none: var(--card-bg-neutral); /* 無 */
+}
+
+/* =================================== */
+/* 全体スタイル (Global Styles) */
+/* =================================== */
+body {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    text-align: center;
+    background: #eef; /* ボディ背景 */
+    margin: 0;
+    padding: 20px;
+    transition: padding 0.3s; /* padding 変更時のアニメーション */
+    overscroll-behavior: none; /* スクロール連鎖を防止 */
+}
+
+/* =================================== */
+/* 画面管理 (Screen Management) */
+/* =================================== */
+.screen {
+    display: none !important;
+} /* デフォルトで非表示 */
+.screen.active { display: block !important; } /* activeクラスで表示 */
+/* ★★★ このルールを追加 ★★★ */
+#battle-screen.active { display: flex !important; }
+
+/* ゲーム全体のコンテナ */
+#game-container {
+    max-width: 800px;
+    margin: auto;
+    background: var(--bg-color);
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    transition: padding 0.3s;
+    position: relative;
+}
+
+/* =================================== */
+/* 各画面ヘッダー (Screen Headers) */
+/* =================================== */
+.screen-header {
+    display: flex; /* Flexbox を使用 */
+    justify-content: space-between; /* 要素を両端揃え */
+    align-items: center; /* 要素を垂直中央揃え */
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--main-color);
+    padding-bottom: 10px;
+}
+.screen-header h1, .screen-header h2 {
+    margin: 0;
+    color: var(--main-color);
+}
+
+/* =================================== */
+/* ボタン共通スタイル (Common Button Styles) */
+/* =================================== */
+button {
+    padding: 10px 15px;
+    background-color: var(--main-color);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer; /* カーソルを指マークに */
+    font-size: 1em;
+    transition: background-color 0.2s;
+    margin: 5px; /* ボタン間の余白 */
+}
+button:hover {
+    background-color: #5a9ac6;
+}
+button:disabled {
+    background-color: #aaa;
+    cursor: not-allowed;
+}
+/* ホーム画面のメニューボタン */
+.menu button { /* ホーム画面のメニューボタン */
+    display: block; /* 縦並び */
+    width: 80%;
+    margin: 10px auto; /* 中央揃え */
+    font-size: 1.1em;
+}
+
+/* =================================== */
+/* ホーム画面 (Home Screen) */
+/* =================================== */
+#home-screen .menu {
+    padding-top: 20px;
+}
+
+/* =================================== */
+/* デッキ一覧画面 (Deck List Screen) */
+/* =================================== */
+#deck-list-container {
+    display: grid; /* グリッドレイアウトを使用 */
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); /* 画面幅に応じて列数を自動調整 */
+    gap: 15px; /* グリッド間の余白 */
+}
+/* 各デッキのサマリー表示カード */
+.deck-summary-card {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 15px;
+    cursor: pointer;
+    transition: box-shadow 0.2s;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+.deck-summary-card:hover {
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+.deck-summary-card h3 {
+    margin-top: 0;
+    color: var(--main-color);
+}
+.deck-summary-card p {
+    margin: 5px 0;
+    font-size: 0.9em;
+    color: #555;
+}
+
+/* =================================== */
+/* デッキ編集画面 (Deck Edit Screen) */
+/* =================================== */
+/* デッキ名、アバター選択などのメタデータ部分 */
+.deck-metadata {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+    align-items: center;
+    flex-wrap: wrap; /* Allow wrapping */
+}
+.deck-metadata label { font-weight: bold; }
+.deck-metadata input[type="text"], 
+.deck-metadata select {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1em;
+}
+/* 選択中アバター表示エリア */
+#avatar-display-area {
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background-color: #f9f9f9;
+    cursor: pointer;
+    min-width: 150px;
+    text-align: center;
+}
+
+/* 所持カードエリアと現在のデッキエリアを囲むコンテナ */
+.deck-edit-areas {
+    display: flex;
+    gap: 20px;
+    /* height: 60vh; /* 高さをビューポート高さの60%に固定 */
+}
+/* 所持カードエリア、現在のデッキエリア共通スタイル */
+.card-collection-area,
+.current-deck-area {
+    flex: 1; /* 幅を均等に分割 */
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 10px;
+    background-color: #f9f9f9;
+    /* display: flex; flex-direction: column; */ /* ★ Flex関連を削除 ★ */
+    /* overflow: hidden;  /*  はみ出した内容を隠す (子要素で管理) */
+    /* box-sizing: border-box;  padding を width/height に含める */
+}
+/* エリア内のタイトル (H3) */
+.card-collection-area h3,
+.current-deck-area h3 {
+    margin: 0 0 10px 0;
+    padding-bottom: 5px;
+    text-align: center;
+    border-bottom: 1px solid #ccc;
+    font-size: 1.1em;
+    /* flex-shrink: 0; /* タイトル部分は縮まないように */
+}
+/* カードリストのスクロールエリア */
+.card-list-scrollable {
+    /* flex-grow: 1; */ /* 残りの高さを埋める */
+    overflow-y: auto; /* 縦スクロールを有効化 */
+    max-height: 400px; /* 高さを max-height で制限 */
+    padding: 5px; /* 内側の padding */
+    box-sizing: border-box;
+    /* スクロールバーのデザイン (オプション) */
+    scrollbar-width: thin;
+    scrollbar-color: #bbb #f0f0f0;
+}
+/* Firefox 用 */
+.card-list-scrollable { scrollbar-width: thin; scrollbar-color: #bbb #f0f0f0; }
+/* Chrome, Edge, Safari 用 */
+.card-list-scrollable::-webkit-scrollbar { width: 8px; }
+.card-list-scrollable::-webkit-scrollbar-track { background: #f0f0f0; border-radius: 4px;}
+.card-list-scrollable::-webkit-scrollbar-thumb { background-color: #bbb; border-radius: 4px; border: 2px solid #f0f0f0; }
+
+
+/* カードをグリッド表示するコンテナ (スクロールエリアの直接の子要素) */
+.card-collection-area .card-list,
+.current-deck-area .card-list {
+    flex-grow: 1;
+    overflow-y: auto;
+    max-height: 400px; /* スクロールする高さ */
+    padding: 5px;
+    border: none;
+    background: transparent;
+    min-height: 150px;
+    justify-content: flex-start; /* 左寄せ */
+    align-content: flex-start; /* 上寄せ */
+    /* ↓ カードが横に並ぶように */
+    display: grid; /* Gridレイアウトに変更 */
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); /* 列数を自動調整 */
+    gap: 10px; /* カード間の隙間 */
+}
+/* デッキ編集画面のカードサイズ */
+#current-deck .card,
+#deck-card-collection .card {
+    width: 100px; /* 固定幅 */
+    height: 140px; /* 固定高さ */
+    font-size: 0.8em; /* 文字サイズ調整 */
+    margin: 0; /* grid gapで余白管理 */
+}
+
+
+/* =================================== */
+/* カード一覧 / 強化画面 (Card List / Enhance Screen) */
+/* =================================== */
+/* 所持アイテム表示エリア */
+#user-item-list {
+    margin-bottom: 20px;
+    text-align: left;
+    padding: 10px;
+    background: #fff;
+    border-radius: 5px;
+}
+/* 所持カード表示エリア */
+#user-card-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 10px;
+    max-height: 65vh; /* 最大高さを指定 */
+    overflow-y: auto; /* 縦スクロール */
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+}
+/* カード一覧画面でのカードサイズ */
+#user-card-list .card {
+    width: 100px;
+    height: 140px;
+    font-size: 0.8em;
+    margin: 0;
+}
+
+/* =================================== */
+/* ソート・フィルター UI (Sort/Filter UI Controls) */
+/* =================================== */
+.card-list-controls {
+    display: flex;
+    justify-content: space-around; /* 要素を均等配置 */
+    align-items: center;
+    flex-wrap: wrap; /* 小画面で折り返し */
+    gap: 10px;
+    margin-bottom: 15px;
+    padding: 10px;
+    background-color: #eaf2ff; /* 背景色 */
+    border-radius: 5px;
+}
+.card-list-controls input[type="text"],
+.card-list-controls select {
+    padding: 8px;
+    font-size: 0.9em;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    flex-grow: 1; /* 要素幅を可変に */
+    min-width: 150px; /* 最小幅 */
+}
+
+/* =================================== */
+/* ダンジョン選択画面 (Dungeon Select Screen) */
+/* =================================== */
+#dungeon-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.dungeon-item {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 15px 20px;
+    font-size: 1.1em;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.dungeon-item:hover {
+    background-color: #f0f0f0;
+}
+
+/* =================================== */
+/* バトル画面 (Battle Screen) */
+/* =================================== */
+.battle-area {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+/* 敵・プレイヤーエリア共通 */
+.enemy-area,
+.player-area {
+    background: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    position: relative; /* アニメーションの起点用 */
+}
+/* キャラクター情報 (名前、HPバーなど) */
+.character-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+/* HPバーのコンテナ */
+.hp-bar-container {
+    flex-grow: 1;
+    height: auto;
+    min-height: 24px;
+    background: #eee;
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+    margin: 0 10px;
+    padding: 2px 0;
+}
+/* HPバー本体 */
+.hp-bar {
+    height: 100%;
+    background: linear-gradient(to right, #e15c5c, #d62f2f);
+    border-radius: 12px 0 0 12px;
+    transition: width 0.3s ease;
+    position: absolute;
+    top: 0; left: 0;
+}
+/* HPテキスト */
+#enemy-hp,
+#player-hp-text {
+    position: relative; /* バーの上に表示 */
+    z-index: 1; /* バーより手前 */
+    font-weight: bold;
+    color: #333;
+    font-size: 0.9em;
+    text-shadow: 1px 1px 1px #fff;
+    display: block;
+    padding: 4px 0;
+}
+/* プレイヤーのMPなどの表示 */
+.player-stats span, .character-info span { font-weight: bold; }
+/* 効果アイコン表示エリア */
+.effects-area {
+    min-height: 20px;
+    margin-top: 5px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    justify-content: center;
+}
+/* 効果アイコン */
+.effect-badge {
+    background: #a2d2ff;
+    color: #1e3a5f;
+    padding: 3px 6px;
+    border-radius: 10px;
+    font-size: 0.75em;
+    white-space: nowrap; /* 折り返さない */
+}
+/* デバフ効果アイコン */
+.effect-badge.debuff {
+    background: #ffb3c1;
+    color: #5c1a2b;
+}
+
+/* プレイヤーの手札エリア */
+#player-hand {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    min-height: 180px;
+    padding: 10px 0;
+    gap: 5px;
+    overflow-x: auto; /* 横スクロール */
+    flex-wrap: nowrap;
+}
+/* 手札のカードサイズ */
+#player-hand .card {
+    width: 110px;
+    height: 160px;
+    flex-shrink: 0; /* カードが縮まないように */
+}
+/* バトル操作ボタンエリア */
+.battle-controls { margin-top: 15px; }
+/* 山札・墓地枚数表示 */
+.deck-info {
+    display: flex;
+    justify-content: space-around;
+    font-size: 0.9em;
+    margin-top: 10px;
+    color: #555;
+}
+/* ログエリア */
+#log-area {
+    height: 150px;
+    overflow-y: scroll;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 10px;
+    margin-top: 15px;
+    text-align: left;
+    font-size: 0.85em;
+    color: #333;
+    display: flex;
+    flex-direction: column; /* 縦積み (prepend で追加するため通常でOK) */
+}
+#log-area p { margin: 2px 0; } /* ログ間の余白 */
+
+/* =================================== */
+/* リザルト画面 (Result Screen) */
+/* =================================== */
+#result-screen h2 { color: var(--main-color); }
+#result-rewards {
+    margin: 20px 0;
+    padding: 15px;
+    background: #fff;
+    border-radius: 5px;
+}
+#result-rewards h3 {
+    margin-top: 0;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 5px;
+}
+#result-rewards p { margin: 5px 0; }
+
+/* =================================== */
+/* カード共通スタイル (Card Styles) */
+/* =================================== */
+.card {
+    border: 3px solid #333; /* デフォルト枠線 (やや太め) */
+    border-radius: 10px;
+    padding: 10px;
+    margin: 0; /* グリッドの gap で管理するためリセット */
+    text-align: center;
+    background-color: #fff; /* デフォルト背景色 */
+    position: relative; /* 子要素 (属性アイコン) の絶対配置基準 */
+    overflow: hidden; /* はみ出し非表示 */
+    cursor: pointer; /* カーソル */
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+    transition: transform 0.1s, box-shadow 0.1s;
+    user-select: none; /* テキスト選択不可 */
+    -webkit-user-drag: none; /* ドラッグ不可 */
+    background-size: 100% 100%; /* グラデーション全体表示 */
+    background-repeat: no-repeat; /* グラデーション繰り返しなし */
+    box-sizing: border-box; /* padding, border を width/height に含める */
+}
+.card:hover {
+    transform: translateY(-2px); /* 少し上に移動 */
+    box-shadow: 3px 3px 7px rgba(0,0,0,0.15);
+}
+/* 使用不可・選択不可状態のカード */
+.card.disabled {
+    opacity: 0.6; /* 半透明に */
+    cursor: not-allowed;
+    background-color: #eee !important; /* 背景色強制上書き */
+    background-image: none !important; /* グラデーション強制解除 */
+    border-color: #aaa; /* 枠線色変更 */
+}
+.card.disabled:hover {
+    transform: none; /* ホバーアニメーション無効 */
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.1); /* 影を元に戻す */
+}
+/* カード名 */
+.card-name {
+    font-weight: bold;
+    margin-bottom: 5px;
+    font-size: 0.9em;
+    line-height: 1.2;
+    max-height: 2.4em; /* 最大2行まで表示 */
+    overflow: hidden; /* はみ出し非表示 */
+}
+/* カードレベル */
+.card-level {
+    font-size: 0.8em;
+    color: #555;
+    margin-bottom: 5px;
+}
+/* 生成カードラベル ([生成]) */
+.generated-card-label, .gen-label {
+    color: #888;
+    font-style: italic;
+    font-size: 0.8em;
+}
+/* 属性アイコン */
+.card-element {
+    position: absolute; /* 親要素基準で絶対配置 */
+    top: 5px; right: 5px;
+    background: rgba(0,0,0,0.6);
+    color: white;
+    font-size: 0.7em;
+    padding: 2px 5px;
+    border-radius: 3px;
+}
+/* バトル中手札のスキル表示エリア */
+.battle-card-skills {
+    font-size: 0.7em;
+    margin-top: 8px;
+    text-align: left;
+    line-height: 1.3;
+}
+.battle-card-skills ul {
+    list-style: none; /* リストマーカーなし */
+    padding: 0; margin: 0;
+}
+.battle-card-skills li { margin-bottom: 2px; }
+
+/* --- カード枠色 (Card Border Colors) --- */
+.card-border-gold { border-color: gold; } /* デッキ制限1枚 */
+.card-border-silver { border-color: silver; } /* デッキ制限2枚 */
+.card-border-bronze { border-color: #cd7f32; } /* デッキ制限3枚(銅色) */
+
+/* --- カード背景グラデーション (Card Background Gradients) --- */
+/* 単一属性 (★ 単色に変更 ★) */
+.card-grad-none { background-color: var(--card-bg-neutral); } /* 無属性 (白) */
+.card-grad-fire { background-color: var(--color-fire); } /* 火属性 (薄赤) */
+.card-grad-water { background-color: var(--color-water); } /* 水属性 (薄青) */
+.card-grad-wood { background-color: var(--color-wood); } /* 木属性 (薄緑) */
+.card-grad-light { background-color: var(--color-light); } /* 光属性 (薄黄) */
+.card-grad-dark { background-color: var(--color-dark); } /* 闇属性 (薄紫) */
+/* 複合属性 (左上: 属性1 -> 右下: 属性2) - クラス名は属性名をアルファベット順で結合 */
+.card-grad-dark-fire { background: linear-gradient(135deg, var(--color-dark) 50%, var(--color-fire) 50.1%); }
+.card-grad-dark-light { background: linear-gradient(135deg, var(--color-dark) 50%, var(--color-light) 50.1%); }
+.card-grad-dark-water { background: linear-gradient(135deg, var(--color-dark) 50%, var(--color-water) 50.1%); }
+.card-grad-dark-wood { background: linear-gradient(135deg, var(--color-dark) 50%, var(--color-wood) 50.1%); }
+.card-grad-fire-light { background: linear-gradient(135deg, var(--color-fire) 50%, var(--color-light) 50.1%); }
+.card-grad-fire-water { background: linear-gradient(135deg, var(--color-fire) 50%, var(--color-water) 50.1%); }
+.card-grad-fire-wood { background: linear-gradient(135deg, var(--color-fire) 50%, var(--color-wood) 50.1%); }
+.card-grad-light-water { background: linear-gradient(135deg, var(--color-light) 50%, var(--color-water) 50.1%); }
+.card-grad-light-wood { background: linear-gradient(135deg, var(--color-light) 50%, var(--color-wood) 50.1%); }
+.card-grad-water-wood { background: linear-gradient(135deg, var(--color-water) 50%, var(--color-wood) 50.1%); }
+/* --- カード背景グラデーション (アルファベット逆順の組み合わせ追加) --- */
+.card-grad-fire-dark { background: linear-gradient(135deg, var(--color-fire) 50%, var(--color-dark) 50.1%); }
+.card-grad-light-dark { background: linear-gradient(135deg, var(--color-light) 50%, var(--color-dark) 50.1%); }
+.card-grad-water-dark { background: linear-gradient(135deg, var(--color-water) 50%, var(--color-dark) 50.1%); }
+.card-grad-wood-dark { background: linear-gradient(135deg, var(--color-wood) 50%, var(--color-dark) 50.1%); }
+.card-grad-light-fire { background: linear-gradient(135deg, var(--color-light) 50%, var(--color-fire) 50.1%); }
+.card-grad-water-fire { background: linear-gradient(135deg, var(--color-water) 50%, var(--color-fire) 50.1%); }
+.card-grad-wood-fire { background: linear-gradient(135deg, var(--color-wood) 50%, var(--color-fire) 50.1%); }
+.card-grad-water-light { background: linear-gradient(135deg, var(--color-water) 50%, var(--color-light) 50.1%); }
+.card-grad-wood-light { background: linear-gradient(135deg, var(--color-wood) 50%, var(--color-light) 50.1%); }
+.card-grad-wood-water { background: linear-gradient(135deg, var(--color-wood) 50%, var(--color-water) 50.1%); }
+/* 無属性を含む複合 (左上: 属性1 -> 右下: 属性2) */
+.card-grad-dark-none { background: linear-gradient(135deg, var(--color-dark) 50%, var(--card-bg-neutral) 50.1%); }
+.card-grad-fire-none { background: linear-gradient(135deg, var(--color-fire) 50%, var(--card-bg-neutral) 50.1%); }
+.card-grad-light-none { background: linear-gradient(135deg, var(--color-light) 50%, var(--card-bg-neutral) 50.1%); }
+.card-grad-none-water { background: linear-gradient(135deg, var(--card-bg-neutral) 50%, var(--color-water) 50.1%); } /* S1=None, S2=Water */
+.card-grad-none-wood { background: linear-gradient(135deg, var(--card-bg-neutral) 50%, var(--color-wood) 50.1%); } /* S1=None, S2=Wood */
+.card-grad-none-dark { background: linear-gradient(135deg, var(--card-bg-neutral) 50%, var(--color-dark) 50.1%); } /* S1=None, S2=Dark */
+.card-grad-none-light { background: linear-gradient(135deg, var(--card-bg-neutral) 50%, var(--color-light) 50.1%); } /* S1=None, S2=Light */
+.card-grad-water-none { background: linear-gradient(135deg, var(--color-water) 50%, var(--card-bg-neutral) 50.1%); }
+.card-grad-wood-none { background: linear-gradient(135deg, var(--color-wood) 50%, var(--card-bg-neutral) 50.1%); }
+
+/* =================================== */
+/* モーダル共通スタイル (Modal Styles) */
+/* =================================== */
+.modal {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000; /* 最前面に表示 */
+}
+.modal.hidden { display: none; } /* .hidden クラスで非表示 */
+.modal-content {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 500px; /* 最大幅 */
+    max-height: 80vh; /* 最大高さ */
+    overflow-y: auto; /* 内容が多い場合はスクロール */
+    position: relative; /* 閉じるボタンなどの基準 */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+.modal-content h3 {
+    margin-top: 0;
+    color: var(--main-color);
+}
+.modal-actions {
+    margin-top: 20px;
+    text-align: right;
+}
+.modal-actions button { margin-left: 10px; }
+
+/* --- カード詳細モーダル (Card Detail Modal) --- */
+#detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid var(--main-color);
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+}
+#detail-header h3 { margin: 0; color: var(--main-color); }
+#detail-header span#detail-card-level {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: var(--accent-color);
+
+}
+#detail-card-desc {
+    margin: 10px 0; /* 上下マージン */
+    font-size: 0.9em; /* 文字サイズ */
+}
+/* スキル表示ボックス */
+.skill-detail-box {
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 10px;
+    margin-top: 10px;
+    text-align: left;}
+.skill-detail-box h4 { margin: 0 0 5px 0; font-size: 1em;}
+.skill-detail-box p { margin: 0; font-size: 0.9em; color: #333; }
+.skill-detail-box.actionable { cursor: pointer; background: #e0f0ff; border-color: var(--main-color); }
+.skill-detail-box.actionable:hover { background: #cce7ff; }
+.skill-detail-box.disabled { cursor: not-allowed; opacity: 0.6; background-color: #f0f0f0 !important; border-color: #ddd !important;}
+#detail-close-btn { display: block; width: 100%; margin-top: 20px; }
+
+/* Deck/Avatar Detail Modal */
+#detail-deck-avatar-info p, #detail-avatar-stats p { margin: 5px 0; }
+#detail-deck-card-list { list-style: none; padding: 0; margin: 10px 0 0 0; max-height: 30vh; overflow-y: auto; text-align: left; }
+#detail-deck-card-list li { padding: 3px 0; border-bottom: 1px dashed #eee; font-size: 0.9em;}
+#detail-avatar-skill-box { margin-top: 15px; }
+
+/* Selection Modals (Graveyard, Discard, Search, Mulligan) */
+.selection-modal .modal-content { max-width: 700px; } /* 少し幅広に */
+.selection-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 10px; max-height: 50vh; overflow-y: auto; border: 1px solid #eee; padding: 10px; border-radius: 5px; background-color: #f9f9f9; }
+.selection-list .card { width: 100px; height: 140px; font-size: 0.8em; margin: 0; transition: border-color 0.2s, background-color 0.2s; }
+.selection-list .card.selected { border-color: var(--accent-color); background-color: #fff0eb; }
+
+/* Enhance Modal */
+#enhance-modal p { margin: 8px 0; }
+#enhance-modal #current-level { font-weight: bold; font-size: 1.1em; }
+
+#battle-screen .player-info {
+    background: linear-gradient(to bottom, #e0f0ff, #ffffff); /* 例: 薄い青のグラデーション */
+    border: 1px solid #aaccff;
+    padding: 15px; /* Ensure padding is sufficient */
+    border-radius: 8px; /* Ensure consistency */
+    position: relative; /* Keep for potential future elements */
+}
+#battle-screen .enemy-info {
+    background: linear-gradient(to bottom, #ffeee0, #ffffff); /* 例: 薄いオレンジのグラデーション */
+    border: 1px solid #ffccaa;
+    padding: 15px; /* Ensure padding is sufficient */
+    border-radius: 8px; /* Ensure consistency */
+    position: relative; /* Keep for potential future elements */
+}
+
+/* =================================== */
+/* バトル画面 新レイアウト (タスク②) */
+/* =================================== */
+#battle-screen {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 80px); /* 画面の高さいっぱい (調整可) */
+    max-height: 800px;
+    background-color: #f7faff; /* バトル画面の背景色 */
+}
+
+/* (1) トップバー */
+.battle-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 10px;
+    border-bottom: 1px solid #ddd;
+    position: relative; /* ドロップダウンの基準 */
+    flex-shrink: 0;
+}
+#battle-settings-btn {
+    font-size: 1.2em;
+    padding: 5px 8px;
+    background: transparent;
+    color: var(--main-color);
+}
+#battle-settings-btn:hover { background: #eee; }
+#battle-floor-indicator {
+    font-weight: bold;
+    font-size: 1.1em;
+    color: #333;
+}
+#battle-settings-menu {
+    position: absolute;
+    top: 40px; /* ボタンの直下 */
+    left: 10px;
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    z-index: 100;
+}
+#battle-settings-menu button {
+    display: block;
+    width: 100%;
+    margin: 0;
+    text-align: left;
+    background: transparent;
+    color: var(--main-color);
+}
+#battle-settings-menu button:hover { background: #f0f0f0; }
+#battle-settings-menu.hidden { display: none; }
+
+/* (2) 敵エリア */
+#battle-enemy-area {
+    padding: 10px;
+    flex-shrink: 0;
+    position: relative; /* アニメーション用 */
+}
+#battle-enemy-area .effects-area {
+    justify-content: flex-start; /* 左寄せ */
+    min-height: 24px;
+    padding-left: 10px;
+}
+.enemy-info-box {
+    /* display: flex; */
+    align-items: center;
+    gap: 15px;
+}
+.enemy-stats {
+    flex: 1; /* HPバーが幅を取る */
+}
+#enemy-name {
+    font-weight: bold;
+    font-size: 1.1em;
+    margin-bottom: 5px;
+}
+#enemy-avatar-space {
+    margin: 10px auto;
+    width: 100px;
+    height: 100px;
+    background: #eee;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    flex-shrink: 0;
+    /* 将来的に background-image を設定 */
+}
+
+/* (3) 中央エリア (手札・ターン終了) */
+.battle-center-area {
+    display: flex;
+    align-items: flex-end; /* 手札を下揃え */
+    padding: 10px 0;
+    gap: 10px;
+    flex-grow: 1; /* 残りの高さを埋める */
+    min-height: 190px; /* 手札の高さを確保 */
+    overflow: hidden; /* はみ出し防止 */
+}
+#player-hand {
+    flex-grow: 1; /* 手札エリアが幅を取る */
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 5px;
+    overflow-x: auto; /* 横スクロール */
+    padding: 0 10px;
+}
+#player-hand .card {
+    width: 110px;
+    height: 160px;
+    flex-shrink: 0;
+}
+/* ターン終了ボタン (中央右に固定) */
+.battle-center-area #end-turn-button {
+    flex-shrink: 0;
+    margin-right: 15px;
+    padding: 15px 10px;
+    font-size: 1.1em;
+}
+
+/* (4) プレイヤーエリア */
+#battle-player-area {
+    padding: 10px;
+    background: #fff;
+    border-top: 1px solid #ddd;
+    flex-shrink: 0;
+    position: relative; /* アニメーション用 */
+}
+#battle-player-area .effects-area {
+    justify-content: flex-start; /* 左寄せ */
+    min-height: 24px;
+    padding-left: 10px;
+}
+.player-info-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px; /* HPとマナの間の隙間 */
+}
+.player-stat-hp { 
+    flex: 3; /* ★ HPバーは幅広 (比率を 3 に) ★ */
+} 
+.player-stat-mana {
+    flex: 2; /* ★ マナはHPより狭め (比率を 2 に) ★ */
+    /* ( text-align: right; などを削除 ) */
+}
+/* ★★★ 以下を新規追加 (マナゲージ用) ★★★ */
+.mana-bar-container {
+    flex-grow: 1;
+    height: auto;
+    min-height: 20px; /* HPバー(24px)より少し細く */
+    background: #eee;
+    border-radius: 10px; /* 角丸 */
+    position: relative;
+    overflow: hidden;
+    margin: 0 5px; /* 左右の余白 */
+    padding: 2px 0;
+}
+.mana-bar {
+    height: 100%;
+    background: linear-gradient(to right, #60a0e1, #2f7fd6); /* 青いゲージ */
+    border-radius: 10px 0 0 10px;
+    transition: width 0.3s ease;
+    position: absolute;
+    top: 0; left: 0;
+}
+/* マナゲージ内のテキスト */
+#player-mana-text {
+    position: relative;
+    z-index: 1;
+    font-weight: bold;
+    color: #333;
+    font-size: 0.85em; /* HPテキストより少し小さく */
+    text-shadow: 1px 1px 1px #fff;
+    display: block;
+    padding: 2px 0; /* 高さに応じて微調整 */
+    text-align: center; /* 中央揃え */
+}
+/* ★★★ 追加ここまで ★★★ */
+#player-hp-bar { background: linear-gradient(to right, #60e15c, #2fd64c); } /* HPバーを緑に */
+
+/* (6) ボトムバー */
+.battle-bottom-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+    background: #f0f4f8;
+    border-top: 1px solid #ccc;
+    flex-shrink: 0;
+}
+.deck-info-box {
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #444;
+    cursor: pointer;
+    text-align: center;
+    padding: 5px;
+}
+.deck-info-box span { display: block; }
+
+/* 必殺技ゲージ (円形) */
+.special-gauge {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: #ddd;
+    position: relative;
+    overflow: hidden; /* はみ出し防止 */
+    /* ゲージ用の扇形クリップパス (10段階 = 36度ずつ) */
+    --clip-path: polygon(50% 50%, 50% 0%);
+}
+/* ★★★ data-charge 属性に応じてクリップパスを変更 (全修正) ★★★ */
+.special-gauge[data-charge="1"] { --clip-path: polygon(50% 50%, 50% 0%, 79.39% 9.55%); }
+.special-gauge[data-charge="2"] { --clip-path: polygon(50% 50%, 50% 0%, 79.39% 9.55%, 97.55% 34.55%); }
+.special-gauge[data-charge="3"] { --clip-path: polygon(50% 50%, 50% 0%, 79.39% 9.55%, 97.55% 34.55%, 97.55% 65.45%); }
+.special-gauge[data-charge="4"] { --clip-path: polygon(50% 50%, 50% 0%, 79.39% 9.55%, 97.55% 34.55%, 97.55% 65.45%, 79.39% 90.45%); }
+.special-gauge[data-charge="5"] { --clip-path: polygon(50% 50%, 50% 0%, 79.39% 9.55%, 97.55% 34.55%, 97.55% 65.45%, 79.39% 90.45%, 50% 100%); }
+.special-gauge[data-charge="6"] { --clip-path: polygon(50% 50%, 50% 0%, 79.39% 9.55%, 97.55% 34.55%, 97.55% 65.45%, 79.39% 90.45%, 50% 100%, 20.61% 90.45%); }
+.special-gauge[data-charge="7"] { --clip-path: polygon(50% 50%, 50% 0%, 79.39% 9.55%, 97.55% 34.55%, 97.55% 65.45%, 79.39% 90.45%, 50% 100%, 20.61% 90.45%, 2.45% 65.45%); }
+.special-gauge[data-charge="8"] { --clip-path: polygon(50% 50%, 50% 0%, 79.39% 9.55%, 97.55% 34.55%, 97.55% 65.45%, 79.39% 90.45%, 50% 100%, 20.61% 90.45%, 2.45% 65.45%, 2.45% 34.55%); }
+.special-gauge[data-charge="9"] { --clip-path: polygon(50% 50%, 50% 0%, 79.39% 9.55%, 97.55% 34.55%, 97.55% 65.45%, 79.39% 90.45%, 50% 100%, 20.61% 90.45%, 2.45% 65.45%, 2.45% 34.55%, 20.61% 9.55%); }
+.special-gauge[data-charge="10"] { --clip-path: polygon(50% 50%, 50% 0%, 79.39% 9.55%, 97.55% 34.55%, 97.55% 65.45%, 79.39% 90.45%, 50% 100%, 20.61% 90.45%, 2.45% 65.45%, 2.45% 34.55%, 20.61% 9.55%, 50% 0%); } /* 10/10 (満タン) */
+.special-gauge-fill {
+    width: 100%;
+    height: 100%;
+    background: conic-gradient(gold 0deg 360deg, gold 360deg); /* 満タン時の色 */
+    clip-path: var(--clip-path);
+    transition: clip-path 0.3s ease; /* アニメーション */
+    position: absolute;
+    top: 0; left: 0;
+}
+.special-gauge-cover { /* 中央の穴 */
+    width: 50px;
+    height: 50px;
+    background: #f7faff;
+    border-radius: 50%;
+    position: absolute;
+    top: 10px; left: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 0.9em;
+}
+#special-skill-button { /* ゲージ全体にかぶせる透明なボタン */
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+}
+#special-skill-button:disabled { cursor: not-allowed; }
+
+/* 効果アイコンをクリック可能にする */
+.effects-area .effect-badge {
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.effects-area .effect-badge:hover {
+    background-color: #88c8ff; /* ホバー色 */
+}
+.effects-area .effect-badge.debuff:hover {
+    background-color: #ff9ab1; /* デバフホバー色 */
+}
+
+/* 既存のHPバー・効果アイコンのスタイルをリセット (必要なら) */
+/* .enemy-area, .player-area { ... (削除または上書き) ... } */
+/* .battle-controls, .deck-info { ... (削除または上書き) ... } */
+
+
+/* =================================== */
+/* レスポンシブ (スマートフォン対応) */
+/* =================================== */
+
+/* 画面幅 600px 以下 (タブレット縦・大きめのスマホ) */
+@media (max-width: 600px) {
+    body, #game-container { 
+        padding: 5px; /* 画面の余白を最小限に */
+        min-height: 95vh; /* 最小高さを確保 */
+    }
+    #game-container {
+        max-width: 100%; /* 最大幅を解除 */
+        padding: 10px;
+        box-sizing: border-box; /* padding を幅に含める */
+    }
+
+    .screen-header { 
+        flex-direction: row; /* ヘッダーは横並びを維持 */
+        align-items: center; 
+        flex-wrap: wrap; /* ボタンが入り切らない場合は折り返す */
+    }
+    .screen-header h1, .screen-header h2 {
+        font-size: 1.3rem;
+    }
+    .screen-header button { 
+        margin-top: 0; 
+        align-self: center; 
+        padding: 8px 10px; /* ボタンパディング調整 */
+    }
+    .menu button { width: 90%; }
+
+    /* --- デッキ編成画面 (はみ出し修正) --- */
+    .deck-metadata { 
+        flex-direction: column; 
+        align-items: stretch; 
+    }
+    .deck-edit-areas {
+        flex-direction: column; /* 縦積み */
+        height: auto; /* 高さを自動に */
+        max-height: none; /* ★ 70vh の高さを削除 (はみ出し原因) ★ */
+    }
+    .card-collection-area, .current-deck-area {
+        height: auto;
+        max-height: none; /* ★ 35vh の高さを削除 ★ */
+        overflow: visible;
+        padding: 5px;
+    }
+    /* ★ スクロールエリアの高さを vh ではなく固定値 (またはより小さいvh) に変更 ★ */
+    .card-list-scrollable,
+    #deck-card-collection, 
+    #current-deck {
+        max-height: 30vh; /* 画面の高さの約30%を最大とする (250px など固定でもOK) */
+        min-height: 150px; /* 最小高さは維持 */
+        overflow-y: auto; /* スクロールはここで */
+    }
+    .card-collection-area .card-list, 
+    .current-deck-area .card-list {
+        /* ★ カードサイズを小さくし、列数を増やす ★ */
+        grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+        padding: 5px 0;
+    }
+    #current-deck .card, #deck-card-collection .card { 
+        width: 80px; 
+        height: 115px; /* サイズ調整 (480pxのスタイルをこちらに統合) */
+        font-size: 0.75em;
+    }
+
+    /* --- バトル画面 --- */
+    #battle-screen {
+        /* body の padding 変更 (20px -> 5px*2=10px) に合わせる */
+        /* body/containerのpadding(5+10) * 2 + ヘッダー等の余白 = 約60px と想定 */
+        height: calc(100vh - 60px); 
+        /* Safariのアドレスバー考慮 (svhが使えるならそちらが望ましい) */
+        /* height: 100svh; padding: 0; box-sizing: border-box; */ 
+    }
+    #player-hand { 
+        min-height: 150px; /* 手札エリア高さを少し詰める */
+    }
+    #player-hand .card { 
+        width: 90px; 
+        height: 135px; /* 手札カードを少し小さく */
+    }
+
+    /* --- モーダル --- */
+    .modal-content { 
+        width: 95%; 
+        max-width: 95%; 
+        padding: 15px; 
+        max-height: 85vh; /* モーダルの最大高さを少し増やす */
+    }
+    .selection-list { max-height: 50vh; }
+}
+
+/* 画面幅 480px 以下 (多くのスマホ) */
+@media (max-width: 480px) {
+    h1, .screen-header h2 { font-size: 1.2rem; } /* 見出しを少し小さく */
+    button { padding: 8px 10px; font-size: 0.9em;}
+    .deck-metadata input, .deck-metadata select { font-size: 0.9em; }
+
+    /* --- デッキ編成 --- */
+    .card-collection-area .card-list, .current-deck-area .card-list {
+        /* ★ カードサイズをさらに小さく ★ */
+        grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+    }
+    #current-deck .card, #deck-card-collection .card { 
+        width: 70px; 
+        height: 100px;
+    }
+
+    /* --- カード一覧 --- */
+    #user-card-list .card {
+        width: 70px; 
+        height: 100px;
+    }
+
+    /* --- バトル画面 --- */
+    #player-hand { 
+        min-height: 130px; /* 手札エリア高さをさらに詰める */
+    }
+    #player-hand .card { 
+        width: 80px; 
+        height: 120px; /* 手札も少し小さく */
+    }
+    .battle-bottom-bar { padding: 8px 10px; }
+    .special-gauge { width: 60px; height: 60px; } /* 必殺技ゲージ縮小 */
+    .special-gauge-cover { width: 44px; height: 44px; top: 8px; left: 8px; font-size: 0.8em; }
+
+    /* フィルター/ソートを縦積みに */
+    .card-list-controls { 
+        flex-direction: column; 
+        align-items: stretch; 
+    }
+}
+/* =================================== */
+/* バトルアニメーション (追加) */
+/* =================================== */
+
+/* 点滅の基本 */
+@keyframes flash-base {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+/* 各属性の背景色点滅キーフレーム */
+@keyframes attack-flash-fire {
+  0%, 100% { background-color: transparent; }
+  50% { background-color: rgba(255, 100, 100, 0.5); } /* 半透明の赤 */
+}
+@keyframes attack-flash-water {
+  0%, 100% { background-color: transparent; }
+  50% { background-color: rgba(100, 100, 255, 0.5); } /* 半透明の青 */
+}
+@keyframes attack-flash-wood {
+  0%, 100% { background-color: transparent; }
+  50% { background-color: rgba(100, 200, 100, 0.5); } /* 半透明の緑 */
+}
+@keyframes attack-flash-light {
+    0%, 100% { background-color: transparent; }
+    50% { background-color: rgba(255, 255, 100, 0.5); } /* 半透明の黄 */
+}
+@keyframes attack-flash-dark {
+    0%, 100% { background-color: transparent; }
+    50% { background-color: rgba(180, 100, 180, 0.5); } /* 半透明の紫 */
+}
+@keyframes attack-flash-none { /* 無属性用 (白/グレーなど) */
+    0%, 100% { background-color: transparent; }
+    50% { background-color: rgba(200, 200, 200, 0.4); } /* 半透明のグレー */
+}
+
+/* 各属性攻撃アニメーションクラス */
+.attack-animation { /* アニメーション共通設定 */
+  animation-duration: 0.3s;
+  animation-timing-function: ease-out;
+}
+.attack-fire-animation { animation-name: attack-flash-fire; }
+.attack-water-animation { animation-name: attack-flash-water; }
+.attack-wood-animation { animation-name: attack-flash-wood; }
+.attack-light-animation { animation-name: attack-flash-light; }
+.attack-dark-animation { animation-name: attack-flash-dark; }
+.attack-none-animation { animation-name: attack-flash-none; }
+
+/* 回復アニメーション */
+@keyframes heal-flash {
+  0%, 100% { box-shadow: none; }
+  50% { box-shadow: 0 0 15px 5px rgba(100, 255, 100, 0.7); } /* 緑色の影 */
+}
+.heal-animation {
+  animation: heal-flash 0.4s ease-out;
+}
+
+/* --- 新しいカード画面のスタイル --- */
+#card-menu-screen .menu button {
+    display: block; /* 縦並び */
+    width: 80%;
+    margin: 10px auto; /* 中央揃え */
+    font-size: 1.1em;
+}
+
+/* レスポンシブ (もし必要なら) */
+@media (max-width: 600px) {
+    #card-menu-screen .menu button {
+        width: 90%;
+    }
+}

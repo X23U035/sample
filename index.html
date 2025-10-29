@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Card Game Adventure</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <div id="home-screen" class="screen active">
+            <div class="screen-header">
+                <h1>カードゲーム</h1>
+            </div>
+            <div class="menu">
+                <button id="goto-dungeon-btn">ダンジョンへ</button>
+                <button id="goto-card-menu-btn">カード</button>
+                <button id="export-save-data-btn">セーブデータ出力</button>
+                <button id="import-save-data-btn">セーブデータ入力</button>
+                <input type="file" id="import-file-input" accept=".json" style="display: none;">
+            </div>
+        </div>
+        <div id="card-menu-screen" class="screen">
+            <div class="screen-header">
+                <h2>カード</h2>
+                <button class="back-to-home-btn">ホームへ</button>
+            </div>
+            <div class="menu">
+                <button id="goto-deck-btn-from-card">デッキ編成</button>
+                <button id="goto-cards-btn-from-card">カード一覧 / 強化</button>
+            </div>
+        </div>
+        <div id="deck-list-screen" class="screen">
+             <div class="screen-header">
+                 <h2>デッキ一覧</h2>
+                 <button class="back-to-home-btn">戻る</button>
+            </div>
+            <div id="deck-list-container">
+                </div>
+        </div>
+
+        <div id="deck-edit-screen" class="screen">
+            <div class="screen-header">
+                <h2 id="deck-edit-title">デッキ編成</h2>
+                <button id="back-to-deck-list-btn">デッキ一覧へ</button>
+            </div>
+            <div class="deck-metadata">
+                <div>
+                    <label for="deck-name-input">デッキ名:</label>
+                    <input type="text" id="deck-name-input" maxlength="20">
+                </div>
+                <div class="avatar-selector">
+                    <label for="avatar-select">アバター:</label>
+                    <select id="avatar-select"></select>
+                    <div id="avatar-display-area" class="clickable">アバター詳細</div>
+                </div>
+                 <div>デッキ枚数: <span id="deck-card-count">0/40</span></div>
+             </div>
+             <div class="card-list-controls">
+                <input type="text" id="deck-edit-filter-name" placeholder="カード名で絞り込み">
+                <select id="deck-edit-filter-element">
+                    <option value="">属性で絞り込み</option>
+                    </select>
+                <select id="deck-edit-sort">
+                    <option value="id-asc">入手順</option>
+                    <option value="level-desc">レベル順</option>
+                    <option value="element-asc">属性順</option>
+                    <option value="card-id-asc">カードID順</option>
+                </select>
+            </div>
+             <div class="deck-edit-areas">
+                <div class="card-collection-area">
+                    <h3>所持カード (クリックで追加 / 長押しで詳細)</h3>
+                    <div id="deck-card-collection" class="card-list"></div>
+                </div>
+                <div class="current-deck-area">
+                    <h3>現在のデッキ (クリックで削除 / 長押しで詳細)</h3>
+                    <div id="current-deck" class="card-list"></div>
+                </div>
+             </div>
+        </div>
+
+        <div id="card-list-screen" class="screen">
+             <div class="screen-header">
+                 <h2>カード一覧 / 強化</h2>
+                 <button class="back-to-home-btn">戻る</button>
+            </div>
+            <div id="user-item-list">
+                </div>
+            <div class="card-list-controls">
+                <input type="text" id="card-list-filter-name" placeholder="カード名で絞り込み">
+                <select id="card-list-filter-element">
+                    <option value="">属性で絞り込み</option>
+                    </select>
+                <select id="card-list-sort">
+                    <option value="id-asc">入手順</option>
+                    <option value="level-desc">レベル順</option>
+                    <option value="element-asc">属性順</option>
+                    <option value="card-id-asc">カードID順</option>
+                </select>
+            </div>
+            <div id="user-card-list" class="card-list card-list-scrollable">
+                </div>
+        </div>
+
+        <div id="dungeon-select-screen" class="screen">
+            <div class="screen-header">
+                <h2>ダンジョン選択</h2>
+                <button class="back-to-home-btn">戻る</button>
+            </div>
+            <div id="dungeon-list">
+                </div>
+        </div>
+
+        <div id="battle-screen" class="screen">
+            
+            <div class="battle-top-bar">
+                <button id="battle-settings-btn" aria-label="設定">⚙️</button>
+                <div id="battle-floor-indicator">階層: 1 / ?</div>
+                <div id="battle-settings-menu" class="hidden">
+                    <button id="battle-surrender-btn">あきらめる</button>
+                </div>
+            </div>
+
+            <div id="battle-enemy-area">
+                <div id="enemy-effects" class="effects-area">
+                    </div>
+                <div class="enemy-info-box">
+                    <div class="enemy-stats">
+                        <span id="enemy-name">ゴブリン</span>
+                        <div class="hp-bar-container">
+                            <div id="enemy-hp-bar" class="hp-bar" style="width: 100%;"></div>
+                            <span id="enemy-hp">50 / 50 (火)</span>
+                        </div>
+                    </div>
+                    <div id="enemy-avatar-space"></div>
+                </div>
+            </div>
+
+            <div class="battle-center-area">
+                <div id="player-hand">
+                    </div>
+                <button id="end-turn-button" disabled>ターン終了</button>
+            </div>
+
+
+            <div id="battle-player-area">
+            <div id="player-effects" class="effects-area">
+                </div>
+            <div class="player-info-box">
+                <div class="player-stat-hp">
+                    <div class="hp-bar-container">
+                        <div id="player-hp-bar" class="hp-bar" style="width: 100%;"></div>
+                        <span id="player-hp-text">100 / 100 (水)</span> 
+                    </div>
+                </div>
+                <div class="player-stat-mana">
+                    <div id="player-mana-bar-container" class="mana-bar-container">
+                        <div id="player-mana-bar" class="mana-bar" style="width: 100%;"></div>
+                        <span id="player-mana-text">10 / 10</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+            
+            
+            <div class="battle-bottom-bar">
+                <div id="view-graveyard-btn" class="deck-info-box">
+                    <span>墓地</span>
+                    <span id="graveyard-count">0</span>
+                </div>
+                <div id="special-skill-gauge" class="special-gauge" data-charge="0">
+                    <div class="special-gauge-fill"></div>
+                    <div class="special-gauge-cover">
+                        <span id="special-skill-charge-text">0/10</span>
+                    </div>
+                    <button id="special-skill-button" disabled></button> </div>
+                <div class="deck-info-box">
+                    <span>山札</span>
+                    <span id="deck-count">0</span>
+                </div>
+            </div>
+        </div>
+        <div id="surrender-confirm-modal" class="modal hidden">
+            <div class="modal-content">
+                <h3>確認</h3>
+                <p>本当にあきらめますか？<br>ダンジョンから離脱し、報酬は得られません。</p>
+                <div class="modal-actions">
+                    <button id="surrender-confirm-yes">はい</button>
+                    <button id="surrender-confirm-no">いいえ</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="effect-detail-modal" class="modal hidden">
+            <div class="modal-content">
+                <h3 id="effect-detail-name">効果詳細</h3>
+                <p id="effect-detail-desc">効果の説明文</p>
+                <p id="effect-detail-duration">残りターン: ?</p>
+                <div class="modal-actions">
+                    <button id="effect-detail-close-btn">閉じる</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="result-screen" class="screen">
+            <h2 id="result-title">結果</h2>
+            <div id="result-rewards">
+                </div>
+            <button id="return-to-home-btn">ホームへ戻る</button>
+        </div>
+
+        
+
+        <div id="enhance-modal" class="modal hidden">
+            <div class="modal-content">
+                <h3>カード強化</h3>
+                <p>カード: <span id="enhance-card-name"></span></p>
+                <p>現在のレベル: <span id="current-level"></span></p>
+                <p id="enhance-required-item">レベルアップストーンが必要です。</p>
+                <div class="modal-actions">
+                    <button id="enhance-button">強化する</button>
+                    <button id="enhance-cancel-button">キャンセル</button>
+                </div>
+            </div>
+        </div>
+        <div id="log-area-container">
+                <div id="log-area"></div>
+            </div>
+        <div id="card-detail-modal" class="modal hidden">
+            <div class="modal-content">
+                <div id="detail-header">
+                    <h3 id="detail-card-name">カード名</h3>
+                    <span id="detail-card-level">Lv. 1</span>
+                </div>
+                <p id="detail-card-desc">カード説明文</p>
+                <hr>
+                <div id="detail-skill-1" class="skill-detail-box">
+                    <h4>
+                        <span id="detail-skill-1-name">スキル1名</span>
+                        (MP:<span id="detail-skill-1-cost">0</span>
+                        属性:<span id="detail-skill-1-element">無</span>)
+                    </h4>
+                    <p id="detail-skill-1-desc">スキル1説明</p>
+                </div>
+                <div id="detail-skill-2" class="skill-detail-box">
+                    <h4>
+                        <span id="detail-skill-2-name">スキル2名</span>
+                         (MP:<span id="detail-skill-2-cost">0</span>
+                         属性:<span id="detail-skill-2-element">無</span>)
+                    </h4>
+                    <p id="detail-skill-2-desc">スキル2説明</p>
+                </div>
+                <button id="detail-close-btn">閉じる</button>
+            </div>
+        </div>
+
+         <div id="dungeon-deck-select-modal" class="modal hidden">
+            <div class="modal-content">
+                <h3>デッキ選択</h3>
+                <p>ダンジョンに挑戦するデッキを選んでください。</p>
+                <div id="dungeon-deck-list"></div>
+                 <div class="modal-actions">
+                    <button id="deck-select-cancel-btn">キャンセル</button>
+                 </div>
+            </div>
+         </div>
+
+        <div id="special-skill-confirm-modal" class="modal hidden">
+            <div class="modal-content">
+                <h3 id="special-skill-confirm-text">必殺技を使用しますか？</h3>
+                 <div class="modal-actions">
+                    <button id="special-skill-confirm-yes">はい</button>
+                    <button id="special-skill-confirm-no">いいえ</button>
+                 </div>
+            </div>
+        </div>
+
+        <div id="deck-detail-modal" class="modal hidden">
+            <div class="modal-content">
+                <h3 id="detail-deck-name">デッキ名</h3>
+                <div id="detail-deck-avatar-info">アバター情報</div>
+                <p>枚数: <span id="detail-deck-card-count">0</span> / 40</p>
+                <h4>カードリスト</h4>
+                <ul id="detail-deck-card-list"></ul>
+                 <div class="modal-actions">
+                    <button id="deck-detail-close-btn">閉じる</button>
+                 </div>
+            </div>
+        </div>
+
+        <div id="avatar-detail-modal" class="modal hidden">
+            <div class="modal-content">
+                <h3 id="detail-avatar-name">アバター名</h3>
+                <p id="detail-avatar-desc">アバター説明</p>
+                <div id="detail-avatar-stats">ステータス</div>
+                <h4>必殺技</h4>
+                <div id="detail-avatar-skill-box">必殺技情報</div>
+                 <div class="modal-actions">
+                    <button id="avatar-detail-close-btn">閉じる</button>
+                 </div>
+            </div>
+        </div>
+
+        <div id="graveyard-modal" class="modal hidden selection-modal">
+            <div class="modal-content">
+                <h3 id="graveyard-modal-title">墓地から選択</h3>
+                <div id="graveyard-card-list" class="card-list selection-list"></div>
+                 <div class="modal-actions">
+                    <span id="graveyard-action-buttons">
+                        <button id="graveyard-confirm-btn" disabled>決定</button>
+                    </span>
+                    <button id="graveyard-cancel-btn">キャンセル</button>
+                 </div>
+            </div>
+        </div>
+
+        <div id="discard-modal" class="modal hidden selection-modal">
+            <div class="modal-content">
+                <h3 id="discard-modal-title">手札から選択</h3>
+                <div id="discard-card-list" class="card-list selection-list"></div>
+                 <div class="modal-actions">
+                    <button id="discard-confirm-btn" disabled>決定</button>
+                    <button id="discard-cancel-btn">キャンセル</button>
+                 </div>
+            </div>
+        </div>
+
+        <div id="deck-search-modal" class="modal hidden selection-modal">
+            <div class="modal-content">
+                <h3 id="deck-search-modal-title">山札から選択</h3>
+                <div id="deck-search-card-list" class="card-list selection-list"></div>
+                 <div class="modal-actions">
+                    <button id="deck-search-confirm-btn" disabled>決定</button>
+                    <button id="deck-search-cancel-btn">キャンセル</button>
+                 </div>
+            </div>
+        </div>
+
+        <div id="mulligan-modal" class="modal hidden selection-modal">
+            <div class="modal-content">
+                <h3 id="mulligan-modal-title">手札から交換するカードを選択</h3>
+                <div id="mulligan-card-list" class="card-list selection-list"></div>
+                 <div class="modal-actions">
+                    <button id="mulligan-confirm-btn" disabled>決定</button>
+                    <button id="mulligan-cancel-btn">キャンセル</button>
+                 </div>
+            </div>
+        </div>
+        </div>
+    <script src="script.js"></script>
+</body>
+</html>

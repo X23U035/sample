@@ -1,0 +1,788 @@
+[
+  {
+    "skill_id": 1,
+    "skill_name": "一撃",
+    "element_id": null,
+    "skill_detail": "敵に{value}のダメージを与える。",
+    "mana_cost": 5,
+    "costs": [],
+    "effects": [
+      { "type": "ATTACK", "target": "ENEMY", "value": 10 }
+    ]
+  },
+  {
+    "skill_id": 2,
+    "skill_name": "小回復",
+    "element_id": 4,
+    "skill_detail": "自身のHPを{value}回復する。",
+    "mana_cost": 5,
+    "costs": [],
+    "effects": [
+      { "type": "HEAL", "target": "SELF", "value": 10 }
+    ]
+  },
+  {
+    "skill_id": 3,
+    "skill_name": "攻撃の号令",
+    "element_id": null,
+    "skill_detail": "{duration}ターンの間、自身の攻撃力を{value}上げる。",
+    "mana_cost": 8,
+    "costs": [],
+    "effects": [
+      { "type": "BUFF_ATK", "target": "SELF", "value": 10, "duration": 2 }
+    ]
+  },
+  {
+    "skill_id": 4,
+    "skill_name": "吸血",
+    "element_id": 5,
+    "skill_detail": "敵に{value}ダメージを与え、自身のHPを{sub_value}回復する。",
+    "mana_cost": 2,
+    "costs": [],
+    "effects": [
+      { "type": "ATTACK", "target": "ENEMY", "value": 2 },
+      { "type": "HEAL", "target": "SELF", "value": 2, "placeholder": "sub_value" }
+    ]
+  },
+  {
+    "skill_id": 5,
+    "skill_name": "フレイムランス",
+    "element_id": 1,
+    "skill_detail": "敵に{value}の火属性ダメージを与える。",
+    "mana_cost": 7,
+    "costs": [],
+    "effects": [
+      { "type": "ATTACK", "target": "ENEMY", "value": 15 }
+    ]
+  },
+  {
+    "skill_id": 6,
+    "skill_name": "ウォール",
+    "element_id": 2,
+    "skill_detail": "{duration}ターンの間、受けるダメージを{value}%軽減する。",
+    "mana_cost": 6,
+    "costs": [],
+    "effects": [
+      { "type": "DAMAGE_REDUCTION", "target": "SELF", "value": 30, "duration": 2 }
+    ]
+  },
+  {
+    "skill_id": 7,
+    "skill_name": "ドレインタッチ",
+    "element_id": 3,
+    "skill_detail": "敵に{value}ダメージを与え、自身のHPを{sub_value}回復する。",
+    "mana_cost": 4,
+    "costs": [],
+    "effects": [
+      { "type": "ATTACK", "target": "ENEMY", "value": 5 },
+      { "type": "HEAL", "target": "SELF", "value": 5, "placeholder": "sub_value" }
+    ]
+  },
+  {
+    "skill_id": 8,
+    "skill_name": "ホーリーアロー",
+    "element_id": 4,
+    "skill_detail": "敵に{value}の光属性ダメージを与える。",
+    "mana_cost": 6,
+    "costs": [],
+    "effects": [
+      { "type": "ATTACK", "target": "ENEMY", "value": 12 }
+    ]
+  },
+  {
+    "skill_id": 9,
+    "skill_name": "ダークエッジ",
+    "element_id": 5,
+    "skill_detail": "敵に{value}の闇属性ダメージを与える。",
+    "mana_cost": 8,
+    "costs": [],
+    "effects": [
+      { "type": "ATTACK", "target": "ENEMY", "value": 18 }
+    ]
+  },
+  {
+    "skill_id": 10,
+    "skill_name": "大地の力",
+    "element_id": 3,
+    "skill_detail": "{duration}ターンの間、自身の攻撃力を{value}上げる。",
+    "mana_cost": 7,
+    "costs": [],
+    "effects": [
+      { "type": "BUFF_ATK", "target": "SELF", "value": 8, "duration": 3 }
+    ]
+  },
+  {
+    "skill_id": 11,
+    "skill_name": "癒やしの水",
+    "element_id": 2,
+    "skill_detail": "自身のHPを{value}回復する。",
+    "mana_cost": 8,
+    "costs": [],
+    "effects": [
+      { "type": "HEAL", "target": "SELF", "value": 20 }
+    ]
+  },
+  {
+    "skill_id": 12,
+    "skill_name": "聖なる光",
+    "element_id": 4,
+    "skill_detail": "自身のHPを{value}回復する。",
+    "mana_cost": 10,
+    "costs": [],
+    "effects": [
+      { "type": "HEAL", "target": "SELF", "value": 30 }
+    ]
+  },
+  {
+    "skill_id": 13,
+    "skill_name": "威嚇",
+    "element_id": null,
+    "skill_detail": "{duration}ターンの間、敵の攻撃力を{value}下げる。",
+    "mana_cost": 5,
+    "costs": [],
+    "effects": [
+      { "type": "DEBUFF_ATK", "target": "ENEMY", "value": 10, "duration": 2 }
+    ]
+  },
+  {
+    "skill_id": 14,
+    "skill_name": "薙ぎ払い",
+    "element_id": 3,
+    "skill_detail": "敵に{value}のダメージを与える。",
+    "mana_cost": 9,
+    "costs": [],
+    "effects": [
+      { "type": "ATTACK", "target": "ENEMY", "value": 20 }
+    ]
+  },
+  {
+    "skill_id": 15,
+    "skill_name": "瞑想",
+    "element_id": 4,
+    "skill_detail": "自身のHPを{value}回復する。",
+    "mana_cost": 9,
+    "costs": [],
+    "effects": [
+      { "type": "HEAL", "target": "SELF", "value": 25 }
+    ]
+  },
+  {
+    "skill_id": 16,
+    "skill_name": "シャドウボール",
+    "element_id": 5,
+    "skill_detail": "敵に{value}の闇属性ダメージを与え{duration}ターンの間、敵の攻撃力を{sub_value}下げる。。",
+    "mana_cost": 10,
+    "costs": [],
+    "effects": [
+      { "type": "ATTACK", "target": "ENEMY", "value": 22 },
+      { "type": "DEBUFF_ATK", "target": "ENEMY", "value": 10, "placeholder": "sub_value" , "duration": 1}
+    ]
+  },
+  {
+    "skill_id": 17,
+    "skill_name": "守りの祈り",
+    "element_id": 4,
+    "skill_detail": "{duration}ターンの間、受けるダメージを{value}%軽減する。",
+    "mana_cost": 7,
+    "costs": [],
+    "effects": [
+      { "type": "DAMAGE_REDUCTION", "target": "SELF", "value": 50, "duration": 1 }
+    ]
+  },
+  {
+    "skill_id": 18,
+    "skill_name": "ボルカニック",
+    "element_id": 1,
+    "skill_detail": "敵に{value}の火属性ダメージを{hits}回与える。",
+    "mana_cost": 10,
+    "costs": [],
+    "effects": [
+      { "type": "ATTACK", "target": "ENEMY", "value": 7, "hits": 3 }
+    ]
+  },
+  {
+    "skill_id": 19,
+    "skill_name": "爆発切り",
+    "element_id": 1,
+    "skill_detail": "敵に{value}の火属性ダメージを与える。",
+    "mana_cost": 6,
+    "costs": [],
+    "effects": [
+      { "type": "ATTACK", "target": "ENEMY", "value": 12}
+    ]
+  },
+  {
+    "skill_id": 101,
+    "skill_name": "殴りかかる",
+    "element_id": 1,
+    "skill_detail": "プレイヤーに{value}のダメージ。",
+    "mana_cost": 0,
+    "costs": [],
+    "effects": [
+      { "type": "ATTACK", "target": "ENEMY", "value": 8 }
+    ]
+  },
+  {
+    "skill_id": 102,
+    "skill_name": "硬質化",
+    "element_id": 2,
+    "skill_detail": "自身のHPを{value}回復する。",
+    "mana_cost": 0,
+    "costs": [],
+    "effects": [
+      { "type": "HEAL", "target": "SELF", "value": 20 }
+    ]
+  },
+  {
+    "skill_id": 103,
+    "skill_name": "噛みつく",
+    "element_id": 3,
+    "skill_detail": "プレイヤーに{value}のダメージ。",
+    "mana_cost": 0,
+    "costs": [],
+    "effects": [
+      { "type": "ATTACK", "target": "ENEMY", "value": 10 }
+    ]
+  },
+  {
+    "skill_id": 104,
+    "skill_name": "アイスニードル",
+    "element_id": 2,
+    "skill_detail": "プレイヤーに{value}のダメージ。",
+    "mana_cost": 0,
+    "costs": [],
+    "effects": [
+      { "type": "ATTACK", "target": "ENEMY", "value": 12 }
+    ]
+  },
+  {
+    "skill_id": 105,
+    "skill_name": "龍の咆哮",
+    "element_id": 1,
+    "skill_detail": "プレイヤーに{value}のダメージ。",
+    "mana_cost": 0,
+    "costs": [],
+    "effects": [
+      { "type": "ATTACK", "target": "ENEMY", "value": 25 }
+    ]
+  },
+  {
+    "skill_id": 106,
+    "skill_name": "二度蹴り",
+    "element_id": 1,
+    "skill_detail": "プレイヤーに{value}のダメージを{hits}回与える。",
+    "mana_cost": 0,
+    "costs": [],
+    "effects": [
+      { "type": "ATTACK", "target": "ENEMY", "value": 30, "hits": 2 }
+    ]
+  },
+  {
+    "skill_id": 107,
+    "skill_name": "毒霧",
+    "element_id": 5,
+    "skill_detail": "プレイヤーに{value}ダメージを与え、{duration}ターンの間、毎ターン{dot_value}のダメージを与える。",
+    "mana_cost": 0,
+    "costs": [],
+    "effects": [
+      { "type": "ATTACK", "target": "ENEMY", "value": 1 },
+      { "type": "DOT", "target": "ENEMY", "value": 10, "duration": 5, "placeholder": "dot_value" }
+    ]
+  },
+  {
+    "skill_id": 108,
+    "skill_name": "チート",
+    "element_id": 2,
+    "skill_detail": "自身のHPを{value}回復する。",
+    "mana_cost": 0,
+    "costs": [],
+    "effects": [
+      { "type": "HEAL", "target": "SELF", "value": 180 }
+    ]
+  },
+  {
+    "skill_id": 109,
+    "skill_name": "無慈悲な矢",
+    "element_id": null,
+    "skill_detail": "敵に{value}の固定ダメージを与える。(効果を無視)",
+    "mana_cost": 0,
+    "costs": [],
+    "effects": [
+      { "type": "ATTACK", "target": "ENEMY", "value": 35, "ignore_effects": true }
+    ]
+  },
+  {
+    "skill_id": 110,
+    "skill_name": "休息",
+    "element_id": null,
+    "skill_detail": "自身のHPを{value}回復する。",
+    "mana_cost": 0,
+    "costs": [],
+    "effects": [
+      { "type": "HEAL", "target": "SELF", "value": 80 }
+    ]
+  },
+  {
+    "skill_id": 111,
+    "skill_name": "鋭い眼光",
+    "element_id": null,
+    "skill_detail": "{duration}ターンの間、敵の攻撃力を{value}下げる。",
+    "mana_cost": 5,
+    "costs": [],
+    "effects": [
+      { "type": "DEBUFF_ATK", "target": "ENEMY", "value": 30, "duration": 2 }
+    ]
+  },
+  {
+    "skill_id": 112,
+    "skill_name": "カオスブレス",
+    "element_id": 5,
+    "skill_detail": "プレイヤーに{value}のダメージ。",
+    "mana_cost": 0,
+    "costs": [],
+    "effects": [
+      { "type": "ATTACK", "target": "ENEMY", "value": 100 }
+    ]
+  },
+  {
+    "skill_id": 113,
+    "skill_name": "再生",
+    "element_id": 4,
+    "skill_detail": "{duration}ターンの間、毎ターンHPを{value}回復する。",
+    "mana_cost": 0,
+    "costs": [],
+    "effects": [
+      { "type": "HOT", "target": "SELF", "value": 25, "duration": 3 }
+    ]
+  },
+  {
+    "skill_id": 201,
+    "skill_name": "メガフレイム",
+    "element_id": 1,
+    "skill_detail": "敵に60の固定火属性大ダメージを与える。",
+    "mana_cost": 0,
+    "costs": [],
+    "effects": [
+      { "type": "ATTACK", "target": "ENEMY", "value": 60 , "ignore_effects": true }
+    ]
+  },
+  {
+    "skill_id": 202,
+    "skill_name": "アクアヒーリング",
+    "element_id": 2,
+    "skill_detail": "自身のHPを80回復する。",
+    "mana_cost": 0,
+    "costs": [],
+    "effects": [
+      { "type": "HEAL", "target": "SELF", "value": 80 }
+    ]
+  },
+  {
+    "skill_id": 203,
+    "skill_name": "ホーリーレイン",
+    "element_id": 4,
+    "skill_detail": "自身のHPを50回復し、2ターンの間攻撃力を10上げる。",
+    "mana_cost": 0,
+    "costs": [],
+    "effects": [
+      { "type": "HEAL", "target": "SELF", "value": 50 },
+      { "type": "BUFF_ATK", "target": "SELF", "value": 10, "duration": 2, "placeholder": "buff_value" }
+    ]
+  },
+  {
+    "skill_id": 204,
+    "skill_name": "マナの泉",
+    "element_id": null,
+    "skill_detail": "自身のマナを全回復する。",
+    "mana_cost": 0,
+    "costs": [],
+    "effects": [
+      { "type": "RECOVER_MANA", "target": "SELF", "value": "ALL" }
+    ]
+  },
+  {
+    "skill_id": 31,
+    "skill_name": "二連斬り",
+    "element_id": 3,
+    "skill_detail": "敵に{value}ダメージを{hits}回与える。",
+    "mana_cost": 7,
+    "costs": [],
+    "effects": [
+      { "type": "ATTACK", "target": "ENEMY", "value": 5, "hits": 2 }
+    ]
+  },
+  {
+    "skill_id": 32,
+    "skill_name": "ワイルドスイング",
+    "element_id": 3,
+    "skill_detail": "敵に{min_value}から{max_value}のランダムなダメージを与える。",
+    "mana_cost": 8,
+    "costs": [],
+    "effects": [
+      { "type": "ATTACK", "target": "ENEMY", "min_value": 1, "max_value": 30 }
+    ]
+  },
+  {
+    "skill_id": 33,
+    "skill_name": "毒の刃",
+    "element_id": 5,
+    "skill_detail": "敵に{value}ダメージを与え、{duration}ターンの間、毎ターン{dot_value}のダメージを与える。",
+    "mana_cost": 7,
+    "costs": [],
+    "effects": [
+      { "type": "ATTACK", "target": "ENEMY", "value": 5 },
+      { "type": "DOT", "target": "ENEMY", "value": 5, "duration": 3, "placeholder": "dot_value" }
+    ]
+  },
+  {
+    "skill_id": 34,
+    "skill_name": "リジェネレーション",
+    "element_id": 4,
+    "skill_detail": "{duration}ターンの間、毎ターンHPを{value}回復する。",
+    "mana_cost": 8,
+    "costs": [],
+    "effects": [
+      { "type": "HOT", "target": "SELF", "value": 10, "duration": 3 }
+    ]
+  },
+  {
+    "skill_id": 35,
+    "skill_name": "ソウルドレイン",
+    "element_id": 5,
+    "skill_detail": "敵に{value}ダメージを与え、与えたダメージの{lifesteal}%分HPを回復する。",
+    "mana_cost": 8,
+    "costs": [],
+    "effects": [
+      { "type": "ATTACK", "target": "ENEMY", "value": 10, "lifesteal": 50 }
+    ]
+  },
+  {
+    "skill_id": 36,
+    "skill_name": "トゥルーストライク",
+    "element_id": null,
+    "skill_detail": "敵に{value}の固定ダメージを与える。(効果を無視)",
+    "mana_cost": 9,
+    "costs": [],
+    "effects": [
+      { "type": "ATTACK", "target": "ENEMY", "value": 15, "ignore_effects": true }
+    ]
+  },
+  {
+    "skill_id": 37,
+    "skill_name": "弱点強打",
+    "element_id": 3,
+    "skill_detail": "敵に{value}ダメージを与える。弱点属性の場合、追加で{weakness_bonus}ダメージ。",
+    "mana_cost": 7,
+    "costs": [],
+    "effects": [
+      { "type": "ATTACK", "target": "ENEMY", "value": 10, "weakness_bonus": 15 }
+    ]
+  },
+  {
+    "skill_id": 38,
+    "skill_name": "マインドクラッシュ",
+    "element_id": 5,
+    "skill_detail": "自分の山札を{count}枚墓地に送り、敵に{value}ダメージを与える。",
+    "mana_cost": 6,
+    "costs": [],
+    "effects": [
+      { "type": "MILL_DECK", "target": "SELF", "count": 3 },
+      { "type": "ATTACK", "target": "ENEMY", "value": 25, "placeholder": "value" }
+    ]
+  },
+  {
+    "skill_id": 39,
+    "skill_name": "サルベージ",
+    "element_id": null,
+    "skill_detail": "自分の墓地からカードをランダムに{count}枚、山札に戻す。",
+    "mana_cost": 4,
+    "costs": [],
+    "effects": [
+      { "type": "RECOVER_FROM_GRAVEYARD", "target": "SELF", "count": 2, "destination": "DECK", "selection": "RANDOM" }
+    ]
+  },
+  {
+    "skill_id": 40,
+    "skill_name": "死者蘇生",
+    "element_id": 5,
+    "skill_detail": "自分の墓地からカードを{count}枚選び、手札に加える。",
+    "mana_cost": 8,
+    "costs": [],
+    "effects": [
+      { "type": "RECOVER_FROM_GRAVEYARD", "target": "SELF", "count": 1, "destination": "HAND", "selection": "CHOICE" }
+    ]
+  },
+  {
+    "skill_id": 41,
+    "skill_name": "パワースロー",
+    "element_id": 1,
+    "skill_detail": "手札を1枚捨てて、敵に{value}の固定ダメージを与える。",
+    "mana_cost": 6,
+    "costs": [
+      { "type": "DISCARD", "count": 1, "selection": "CHOICE" }
+    ],
+    "effects": [
+      { "type": "ATTACK", "target": "ENEMY", "value": 25, "ignore_effects": true }
+    ]
+  },
+  {
+    "skill_id": 42,
+    "skill_name": "捨て身のドロー",
+    "element_id": null,
+    "skill_detail": "手札を1枚捨てて、カードを{count}枚引く。",
+    "mana_cost": 2,
+    "costs": [
+      { "type": "DISCARD", "count": 1, "selection": "CHOICE" }
+    ],
+    "effects": [
+      { "type": "DRAW_CARD", "target": "SELF", "count": 2 }
+    ]
+  },
+  {
+    "skill_id": 43,
+    "skill_name": "強欲な壺",
+    "element_id": null,
+    "skill_detail": "カードを{count}枚引く。",
+    "mana_cost": 5,
+    "costs": [],
+    "effects": [
+      { "type": "DRAW_CARD", "target": "SELF", "count": 2 }
+    ]
+  },
+  {
+    "skill_id": 44,
+    "skill_name": "エレメンタルサーチ",
+    "element_id": null,
+    "skill_detail": "山札から火属性のスキルを持つカードを{count}枚選び、手札に加える。",
+    "mana_cost": 6,
+    "costs": [],
+    "effects": [
+      { "type": "DRAW_CARD", "target": "SELF", "count": 1, "filter": { "type": "ELEMENT", "value": 1 }, "selection": "CHOICE" }
+    ]
+  },
+  {
+    "skill_id": 45,
+    "skill_name": "戦略的補充",
+    "element_id": null,
+    "skill_detail": "山札から消費マナが5以下のスキルを持つカードを{count}枚選び、手札に加える。",
+    "mana_cost": 7,
+    "costs": [],
+    "effects": [
+      { "type": "DRAW_CARD", "target": "SELF", "count": 1, "filter": { "type": "MANA_COST", "max": 5 }, "selection": "CHOICE" }
+    ]
+  },
+  {
+    "skill_id": 46,
+    "skill_name": "万能サーチ",
+    "element_id": null,
+    "skill_detail": "山札から好きなカードを{count}枚選び、手札に加える。",
+    "mana_cost": 10,
+    "costs": [],
+    "effects": [
+      { "type": "DRAW_CARD", "target": "SELF", "count": 1, "filter": { "type": "ALL" }, "selection": "CHOICE" }
+    ]
+  },
+  {
+    "skill_id": 47,
+    "skill_name": "カウンター",
+    "element_id": null,
+    "skill_detail": "{duration}ターンの間、受けたダメージをそのまま相手に返す。",
+    "mana_cost": 7,
+    "costs": [],
+    "effects": [
+      { "type": "COUNTER", "target": "SELF", "mode": "REFLECT", "duration": 2 }
+    ]
+  },
+  {
+    "skill_id": 48,
+    "skill_name": "棘の鎧",
+    "element_id": 3,
+    "skill_detail": "{duration}ターンの間、ダメージを受けた際に相手に{value}ダメージを与える。",
+    "mana_cost": 6,
+    "costs": [],
+    "effects": [
+      { "type": "COUNTER", "target": "SELF", "mode": "FIXED", "value": 5, "duration": 3 }
+    ]
+  },
+  {
+    "skill_id": 49,
+    "skill_name": "時限爆弾",
+    "element_id": 1,
+    "skill_detail": "{delay}ターン後に敵に{sub_effect.value}ダメージを与える。",
+    "mana_cost": 8,
+    "costs": [],
+    "effects": [
+      {
+        "type": "DELAYED_EFFECT",
+        "target": "SELF",
+        "delay": 2,
+        "sub_effect": { "type": "ATTACK", "target": "ENEMY", "value": 40 }
+      }
+    ]
+  },
+  {
+    "skill_id": 50,
+    "skill_name": "癒しの種",
+    "element_id": 4,
+    "skill_detail": "{delay}ターン後に自身のHPを{sub_effect.value}回復する。",
+    "mana_cost": 7,
+    "costs": [],
+    "effects": [
+      {
+        "type": "DELAYED_EFFECT",
+        "target": "SELF",
+        "delay": 3,
+        "sub_effect": { "type": "HEAL", "target": "SELF", "value": 50 }
+      }
+    ]
+  },
+  {
+    "skill_id": 51,
+    "skill_name": "ブラッドドロー",
+    "element_id": 5,
+    "skill_detail": "HPを10消費して、カードを{count}枚引く。",
+    "mana_cost": 1,
+    "costs": [
+      { "type": "CONSUME_HP", "value": 10 }
+    ],
+    "effects": [
+      { "type": "DRAW_CARD", "target": "SELF", "count": 3 }
+    ]
+  },
+  {
+    "skill_id": 52,
+    "skill_name": "捨て身の一撃",
+    "element_id": 1,
+    "skill_detail": "HPを20消費して、敵に{value}ダメージを与える。",
+    "mana_cost": 7,
+    "costs": [
+      { "type": "CONSUME_HP", "value": 20 }
+    ],
+    "effects": [
+      { "type": "ATTACK", "target": "ENEMY", "value": 30 }
+    ]
+  },
+  {
+    "skill_id": 53,
+    "skill_name": "手札一新",
+    "element_id": null,
+    "skill_detail": "手札を全て山札に戻し、同じ枚数だけ引き直す。",
+    "mana_cost": 3,
+    "costs": [],
+    "effects": [
+      { "type": "MULLIGAN", "target": "SELF", "count": "ALL" }
+    ]
+  },
+  {
+    "skill_id": 54,
+    "skill_name": "戦略的交換",
+    "element_id": null,
+    "skill_detail": "手札からカードを{count}枚選び、山札に戻して{count}枚引き直す。",
+    "mana_cost": 4,
+    "costs": [],
+    "effects": [
+      { "type": "MULLIGAN", "target": "SELF", "count": 2, "selection": "CHOICE" }
+    ]
+  },
+  {
+    "skill_id": 55,
+    "skill_name": "使い魔召喚",
+    "element_id": 5,
+    "skill_detail": "『使い魔』のカードを{count}枚、あなたの山札に加えてシャッフルする。",
+    "mana_cost": 2,
+    "costs": [],
+    "effects": [
+      { "type": "ADD_CARD_TO_DECK", "target": "SELF", "card_id": 102, "count": 1 }
+    ]
+  },
+  {
+    "skill_id": 56,
+    "skill_name": "魔法生成",
+    "element_id": 1,
+    "skill_detail": "『ファイアボール』のカードを{count}枚、あなたの山札に加えてシャッフルする。",
+    "mana_cost": 7,
+    "costs": [],
+    "effects": [
+      { "type": "ADD_CARD_TO_DECK", "target": "SELF", "card_id": 101, "count": 3 }
+    ]
+  },
+  {
+    "skill_id": 57,
+    "skill_name": "竜の威嚇",
+    "element_id": null,
+    "skill_detail": "{duration}ターンの間、敵の攻撃力を{value}下げる。",
+    "mana_cost": 6,
+    "costs": [],
+    "effects": [
+      { "type": "DEBUFF_ATK", "target": "ENEMY", "value": 25, "duration": 4 }
+    ]
+  },
+  {
+    "skill_id": 58,
+    "skill_name": "破壊の一撃",
+    "element_id": 1,
+    "skill_detail": "手札を3枚捨てて、敵に{value}ダメージを与える。",
+    "mana_cost": 10,
+    "costs": [
+      { "type": "DISCARD", "count": 3, "selection": "CHOICE" }
+    ],
+    "effects": [
+      { "type": "ATTACK", "target": "ENEMY", "value": 35 }
+    ]
+  },
+  {
+    "skill_id": 59,
+    "skill_name": "身代わり",
+    "element_id": null,
+    "skill_detail": "山札から好きなカードを{count}枚選び、手札に加える。",
+    "mana_cost": 5,
+    "costs": [],
+    "effects": [
+      { "type": "DRAW_CARD", "target": "SELF", "count": 1, "filter": { "type": "ALL" }, "selection": "CHOICE" }
+    ]
+  },
+  {
+    "skill_id": 60,
+    "skill_name": "バグ",
+    "element_id": null,
+    "skill_detail": "カードを{count}枚引く。",
+    "mana_cost": 11,
+    "costs": [],
+    "effects": [
+      { "type": "DRAW_CARD", "target": "SELF", "count": 5 }
+    ]
+  },
+  {
+    "skill_id": 61,
+    "skill_name": "カオスボール",
+    "element_id": 5,
+    "skill_detail": "敵に{value}のダメージ。",
+    "mana_cost": 8,
+    "costs": [],
+    "effects": [
+      { "type": "ATTACK", "target": "ENEMY", "value": 50 }
+    ]
+  },
+  {
+    "skill_id": 1011,
+    "skill_name": "ファイアボール",
+    "element_id": 1,
+    "skill_detail": "敵に{value}の火属性ダメージを与える。",
+    "mana_cost": 3,
+    "costs": [],
+    "effects": [
+      { "type": "ATTACK", "target": "ENEMY", "value": 12 }
+    ]
+  },
+  {
+    "skill_id": 1021,
+    "skill_name": "ひっかく",
+    "element_id": null,
+    "skill_detail": "敵に{value}ダメージを与える。",
+    "mana_cost": 0,
+    "costs": [],
+    "effects": [
+      { "type": "ATTACK", "target": "ENEMY", "value": 3 }
+    ]
+  }
+]
